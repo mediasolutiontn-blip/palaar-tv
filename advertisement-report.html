@@ -1,113 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PALAAR TV – Monthly Advertisement Report</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PALAAR TV – Advertisement Report</title>
 <style>
-:root{--navy:#071f42;--blue:#124b87;--gold:#e4b84f;--ink:#172033;--muted:#64748b;--line:#d9e1ec;--bg:#eef2f7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{background:linear-gradient(110deg,#061a35,#104b83);color:#fff;padding:17px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:27px;font-weight:900;letter-spacing:.6px}.brand span{background:#c9232c;padding:3px 7px;border-radius:5px;margin-left:4px}
-nav{display:flex;gap:9px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;background:#ffffff16;border:1px solid #ffffff40;padding:9px 12px;border-radius:7px;font-size:13px;font-weight:700}
-main{max-width:1250px;margin:25px auto;padding:0 15px 35px}.panel{background:#fff;border:1px solid #d5deea;border-radius:15px;overflow:hidden;box-shadow:0 8px 28px #0b2a5014}
-.heading{background:linear-gradient(100deg,#0b315c,#145b96);color:#fff;text-align:center;padding:21px 14px;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:.7px;border-bottom:4px solid var(--gold)}
-.inner{padding:22px clamp(14px,3vw,30px) 30px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;align-items:end}
-label{display:block;font-weight:800;font-size:13px;margin-bottom:8px;color:#26364d;letter-spacing:.3px}
-select,input{width:100%;height:47px;border:1px solid #b9c6d6;border-radius:8px;padding:0 12px;font-size:16px;background:#fff;color:#172033}
-button{border:0;border-radius:8px;cursor:pointer;font-weight:800}
-.generate{height:47px;background:linear-gradient(#eac65f,#c99428);color:#172033;font-size:15px;padding:0 22px}
-#status{margin:15px 0 0;padding:10px 13px;border-radius:7px;background:#eff5fc;color:#294766;font-size:13px}
-.report{display:none;margin-top:25px}.reporthead{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:17px}
-.reporthead h2{margin:0 0 7px;color:#0b315c;font-size:24px}.reporthead p{margin:4px 0;color:#4b5b70;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0 22px}
-.card{border:1px solid #d8e1ed;border-top:4px solid #1c5a91;border-radius:9px;padding:13px 12px;text-align:center;background:#f8fafc}
-.card.total{background:#fdf8e9;border-color:#ead8a7;border-top-color:#c28b20}
-.card .name{font-size:12px;font-weight:800;color:#536176;min-height:28px;display:flex;align-items:center;justify-content:center}
-.card .count{font-size:30px;font-weight:900;color:#0b315c;margin-top:5px}
-.sectiontitle{font-size:17px;color:#0b315c;font-weight:900;margin:18px 0 10px}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px;font-size:13px}
-th{background:#123f6e;color:#fff;padding:12px 9px;text-align:center}
-td{border:1px solid #d5deea;padding:10px 9px;text-align:center}tbody tr:nth-child(even){background:#f5f8fc}
-.empty{padding:22px!important;color:#64748b;font-weight:700}
-.actions{display:flex;justify-content:center;margin-top:20px}
-.pdf{background:#b51f2a;color:#fff;padding:14px 25px;font-size:15px}
-.footnote{text-align:center;color:#64748b;font-size:12px;margin-top:17px}
-@media(max-width:720px){.filters{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card.total{grid-column:1/-1}.generate{width:100%}}
-@media print{body{background:#fff}header,.filters,#status,.actions,.footnote{display:none!important}main{margin:0;padding:0}.panel{border:0;box-shadow:none}.heading{padding:13px;border-radius:0}.inner{padding:12px}.report{display:block!important;margin:0}.card{print-color-adjust:exact;-webkit-print-color-adjust:exact}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}table{font-size:11px}}
-</style>
-</head>
-<body>
-<header><div class="brand">PALAAR<span>TV</span></div><nav><a href="index.html">⌂ Home</a><a href="advt.html">Advertisement Dashboard</a><a href="advt-preview.html">Public Preview</a></nav></header>
-<main><section class="panel"><div class="heading">MONTHLY ADVERTISEMENT REPORT</div><div class="inner">
+:root{--navy:#08294f;--blue:#14558b;--gold:#d8ad49;--ink:#172033;--line:#d5deea}
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(110deg,#061a35,#104b83);color:#fff;padding:16px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:27px;font-weight:900}.brand span{background:#c9232c;padding:3px 7px;border-radius:5px;margin-left:4px}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;border:1px solid #ffffff45;padding:9px 11px;border-radius:7px;font-size:13px}
+main{max-width:1250px;margin:24px auto;padding:0 15px 35px}.panel{background:#fff;border:1px solid #d5deea;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #0b2a5014}.heading{background:linear-gradient(100deg,#0b315c,#145b96);color:#fff;text-align:center;padding:20px 12px;font-size:27px;font-weight:900;border-bottom:4px solid var(--gold)}.inner{padding:22px clamp(14px,3vw,30px) 30px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:13px;align-items:end}label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}select,input{width:100%;height:46px;border:1px solid #b9c6d6;border-radius:8px;padding:0 11px;font-size:16px;background:white}.generate{height:46px;background:linear-gradient(#eac65f,#c99428);color:#172033;padding:0 16px;font-weight:900;border:0;border-radius:8px;cursor:pointer}
+#status{margin-top:14px;padding:10px 12px;background:#eff5fc;color:#294766;border-radius:7px;font-size:13px}.report{display:none;margin-top:23px}.reporthead{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:13px;margin-bottom:18px}.reporthead h2{margin:0 0 7px;color:#0b315c;font-size:23px}.reporthead p{margin:4px 0;color:#4b5b70;font-size:14px}
+.category{margin:18px 0 24px;break-inside:avoid}.category h3{margin:0 0 9px;background:#123f6e;color:white;padding:11px 13px;font-size:16px;border-left:5px solid var(--gold)}.category h3 span{font-weight:500;font-size:14px;margin-left:6px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th{background:#e7edf5;color:#172d49;padding:10px 8px;border:1px solid #ccd6e3;text-align:center}td{border:1px solid #d5deea;padding:10px 8px;text-align:center}tbody tr:nth-child(even){background:#f7f9fc}.empty{padding:14px;color:#667085;text-align:center}.totalLine{text-align:right;font-weight:900;color:#0b315c;border-top:2px solid var(--gold);padding:12px 3px;font-size:15px}.actions{text-align:center;margin-top:20px}.pdf{background:#b51f2a;color:white;padding:13px 24px;font-size:15px;border:0;border-radius:8px;cursor:pointer}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .generate{grid-column:1/-1;width:100%}}@media(max-width:480px){.filters{grid-template-columns:1fr}}
+@media print{body{background:white}header,.filters,#status,.actions{display:none!important}main{margin:0;padding:0}.panel{border:0;box-shadow:none}.heading{padding:12px;border-radius:0}.inner{padding:10px}.report{display:block!important;margin:0}.category{break-inside:avoid}.category h3{print-color-adjust:exact;-webkit-print-color-adjust:exact}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}table{font-size:10px}}
+</style></head>
+<body><header><div class="brand">PALAAR<span>TV</span></div><nav><a href="index.html">Home</a><a href="advt.html">Advertisement Dashboard</a><a href="advt-preview.html">Public Preview</a></nav></header>
+<main><section class="panel"><div class="heading">ADVERTISEMENT REPORT</div><div class="inner">
 <div class="filters">
- <div><label for="channel">SELECT CHANNEL</label><select id="channel"><option value="PALAAR TV">PALAAR TV</option><option value="NILA TV">NILA TV</option></select></div>
- <div><label for="month">SELECT MONTH</label><input type="month" id="month"></div>
- <div><button class="generate" id="generate" type="button">GENERATE MONTHLY REPORT</button></div>
+<div><label for="channel">SELECT CHANNEL</label><select id="channel"><option>PALAAR TV</option><option>NILA TV</option></select></div>
+<div><label for="fromDate">FROM DATE</label><input type="date" id="fromDate"></div>
+<div><label for="toDate">TO DATE</label><input type="date" id="toDate"></div>
+<button class="generate" id="generate" type="button">VIEW REPORT</button>
 </div>
 <div id="status">Connecting to advertisement records…</div>
-<section class="report" id="report">
- <div class="reporthead"><h2 id="reportTitle">PALAAR TV – MONTHLY ADVERTISEMENT REPORT</h2><p id="period"></p><p>Advertisement count is based on unique advertisement records, not number of plays</p></div>
- <div class="cards" id="summaryCards"></div>
- <div class="sectiontitle">ADVERTISEMENT DETAILS</div>
- <div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Category</th><th>Customer Name</th><th>Start Date</th><th>End Date</th></tr></thead><tbody id="reportRows"></tbody></table></div>
- <div class="footnote">Source: PALAAR TV Advertisement Management – Firebase records</div>
- <div class="actions"><button class="pdf" id="downloadPdf" type="button">DOWNLOAD PDF / PRINT</button></div>
-</section>
+<section class="report" id="report"><div class="reporthead"><h2 id="reportTitle"></h2><p id="period"></p></div><div id="categoryReports"></div><div class="totalLine" id="totalLine"></div><div class="actions"><button class="pdf" id="downloadPdf" type="button">DOWNLOAD PDF</button></div></section>
 </div></section></main>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
- apiKey: "AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",
- authDomain: "palaar-tv-advt.firebaseapp.com",
- projectId: "palaar-tv-advt",
- storageBucket: "palaar-tv-advt.firebasestorage.app",
- messagingSenderId: "234087942680",
- appId: "1:234087942680:web:3782c8b7934fc8a685916d"
-};
+const firebaseConfig={apiKey:"AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",authDomain:"palaar-tv-advt.firebaseapp.com",projectId:"palaar-tv-advt",storageBucket:"palaar-tv-advt.firebasestorage.app",messagingSenderId:"234087942680",appId:"1:234087942680:web:3782c8b7934fc8a685916d"};
 const CATEGORIES=["SCROLLING AD","VISUAL AD","FLASH NEWS AD","S-LOGO AD","SPECIAL PROGRAM AD"];
-const $=id=>document.getElementById(id);
-let db=null,allAds=[],ready=false;
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function prettyDate(value){if(!value)return "—";const p=String(value).split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:String(value);}
-function setStatus(message,isError=false){$("status").textContent=message;$("status").style.background=isError?"#fff0f0":"#eff5fc";$("status").style.color=isError?"#a51d28":"#294766";}
-async function connectFirebase(){
- try{
-  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-  const auth=firebase.auth();db=firebase.firestore();
-  await auth.signInAnonymously();
-  const snapshot=await db.collection("advertisements").get();
-  allAds=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-  ready=true;setStatus("Connected. "+allAds.length+" advertisement record(s) loaded.");
- }catch(error){console.error(error);setStatus("Could not load Firebase advertisement records: "+(error.message||error),true);}
+const $=id=>document.getElementById(id);let ads=[],ready=false;
+function esc(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateText(v){if(!v)return"—";const p=String(v).slice(0,10).split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:String(v);}
+function status(msg,error=false){$("status").textContent=msg;$("status").style.background=error?"#fff0f0":"#eff5fc";$("status").style.color=error?"#a51d28":"#294766";}
+async function loadAds(){try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);await firebase.auth().signInAnonymously();const snap=await firebase.firestore().collection("advertisements").get();ads=snap.docs.map(d=>({id:d.id,...d.data()}));ready=true;status("Firebase connected. "+ads.length+" advertisement records loaded.");}catch(e){console.error(e);status("Firebase data could not be loaded: "+(e.message||e),true);}}
+function viewReport(){
+ if(!ready){status("Please wait. Advertisement data is still loading.",true);return;}
+ const channel=$("channel").value,from=$("fromDate").value,to=$("toDate").value;
+ if(!from||!to){status("Please select both From Date and To Date.",true);return;}if(from>to){status("To Date must be on or after From Date.",true);return;}
+ const selected=ads.filter(a=>{const ch=a.channel||"PALAAR TV",s=String(a.startAt||"").slice(0,10),e=String(a.endAt||"").slice(0,10);return ch===channel&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&/^\d{4}-\d{2}-\d{2}$/.test(e)&&s<=to&&e>=from;});
+ $("reportTitle").textContent=channel+" – ADVERTISEMENT REPORT";
+ $("period").textContent="Report Period: "+dateText(from)+" to "+dateText(to);
+ let total=0,html="";
+ CATEGORIES.forEach(cat=>{const list=selected.filter(a=>String(a.category||"").toUpperCase().trim()===cat).sort((a,b)=>String(a.startAt).localeCompare(String(b.startAt))||String(a.name||"").localeCompare(String(b.name||"")));total+=list.length;
+ html+='<section class="category"><h3>'+esc(cat)+' <span>– '+list.length+' Ads</span></h3><div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Customer Name</th><th>Start Date</th><th>End Date</th></tr></thead><tbody>';
+ html+=list.length?list.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.customerName)+'</td><td>'+dateText(a.startAt)+'</td><td>'+dateText(a.endAt)+'</td></tr>').join(""):'<tr><td class="empty" colspan="5">No advertisements in this category for the selected period.</td></tr>';
+ html+='</tbody></table></div></section>';
+ });
+ $("categoryReports").innerHTML=html;$("totalLine").textContent="TOTAL ADVERTISEMENTS: "+total;
+ $("report").style.display="block";status("Report ready: "+total+" unique advertisements found. Each advertisement is counted once.");
 }
-function makeReport(){
- if(!ready){setStatus("Advertisement records are not ready yet. Please wait and try again.",true);return;}
- const channel=$("channel").value,month=$("month").value;
- if(!month){setStatus("Please select a month.",true);return;}
- const [year,mon]=month.split("-").map(Number);
- const first=year+"-"+String(mon).padStart(2,"0")+"-01";
- const last=year+"-"+String(mon).padStart(2,"0")+"-"+String(new Date(year,mon,0).getDate()).padStart(2,"0");
- const rows=allAds.filter(ad=>{
-  const adChannel=ad.channel||"PALAAR TV";
-  const start=String(ad.startAt||"").slice(0,10),end=String(ad.endAt||"").slice(0,10);
-  return adChannel===channel && /^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(end) && start<=last && end>=first;
- }).sort((a,b)=>String(a.startAt||"").localeCompare(String(b.startAt||""))||String(a.name||"").localeCompare(String(b.name||"")));
- const counts={};CATEGORIES.forEach(c=>counts[c]=0);
- rows.forEach(ad=>{const cat=String(ad.category||"").toUpperCase().trim();if(Object.prototype.hasOwnProperty.call(counts,cat))counts[cat]++;});
- const cards=CATEGORIES.map(c=>'<div class="card"><div class="name">'+escapeHtml(c)+'</div><div class="count">'+counts[c]+'</div></div>').join("");
- $("summaryCards").innerHTML=cards+'<div class="card total"><div class="name">TOTAL ADS</div><div class="count">'+rows.length+'</div></div>';
- $("reportTitle").textContent=channel+" – MONTHLY ADVERTISEMENT REPORT";
- $("period").textContent="Period: "+prettyDate(first)+" to "+prettyDate(last);
- $("reportRows").innerHTML=rows.length?rows.map((ad,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(ad.name||"—")+'</td><td>'+escapeHtml(ad.category||"—")+'</td><td>'+escapeHtml(ad.customerName||"—")+'</td><td>'+prettyDate(ad.startAt)+'</td><td>'+prettyDate(ad.endAt)+'</td></tr>').join(""):'<tr><td class="empty" colspan="6">No advertisements found for this channel and month.</td></tr>';
- $("report").style.display="block";
- setStatus(rows.length+" unique advertisement(s) found for "+channel+". Each advertisement is counted once.");
-}
-$("generate").addEventListener("click",makeReport);
-$("downloadPdf").addEventListener("click",()=>window.print());
-const now=new Date();$("month").value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
-connectFirebase();
-</script>
-</body></html>
+$("generate").addEventListener("click",viewReport);$("downloadPdf").addEventListener("click",()=>window.print());
+const today=new Date(),first=new Date(today.getFullYear(),today.getMonth(),1),last=new Date(today.getFullYear(),today.getMonth()+1,0);const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");$("fromDate").value=iso(first);$("toDate").value=iso(last);loadAds();
+</script></body></html>
