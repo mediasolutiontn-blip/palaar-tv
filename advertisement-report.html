@@ -20,9 +20,9 @@ main{max-width:1250px;margin:24px auto;padding:0 15px 35px}.panel{background:#ff
 <button class="generate" id="generate" type="button">VIEW REPORT</button>
 </div>
 <div id="status">Connecting to advertisement records…</div>
-<section class="report" id="report"><div class="reporthead"><h2 id="reportTitle"></h2><p id="period"></p></div><div id="categoryReports"></div><div class="totalLine" id="totalLine"></div><div class="actions"><button class="pdf" id="downloadPdf" type="button">DOWNLOAD PDF</button></div></section>
+<section class="report" id="report"><div id="pdfContent"><div class="reporthead"><h2 id="reportTitle"></h2><p id="period"></p></div><div id="categoryReports"></div><div class="totalLine" id="totalLine"></div></div><div class="actions"><button class="pdf" id="downloadPdf" type="button">DOWNLOAD PDF</button></div></section>
 </div></section></main>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",authDomain:"palaar-tv-advt.firebaseapp.com",projectId:"palaar-tv-advt",storageBucket:"palaar-tv-advt.firebasestorage.app",messagingSenderId:"234087942680",appId:"1:234087942680:web:3782c8b7934fc8a685916d"};
 const CATEGORIES=["SCROLLING AD","VISUAL AD","FLASH NEWS AD","S-LOGO AD","SPECIAL PROGRAM AD"];
@@ -47,6 +47,6 @@ function viewReport(){
  $("categoryReports").innerHTML=html;$("totalLine").textContent="TOTAL ADVERTISEMENTS: "+total;
  $("report").style.display="block";status("Report ready: "+total+" unique advertisements found. Each advertisement is counted once.");
 }
-$("generate").addEventListener("click",viewReport);$("downloadPdf").addEventListener("click",()=>window.print());
+$("generate").addEventListener("click",viewReport);$("downloadPdf").addEventListener("click",async()=>{if(!$("report").style.display||$("report").style.display==="none")return;const btn=$("downloadPdf");const old=btn.textContent;btn.disabled=true;btn.textContent="PREPARING PDF…";try{const filename=($("channel").value.replace(/\\s+/g,"_"))+"_Advertisement_Report_"+$("fromDate").value+"_to_"+$("toDate").value+".pdf";await html2pdf().set({margin:8,filename,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"]}}).from($("pdfContent")).save();}catch(e){console.error(e);status("PDF download failed. Please try again.",true);}finally{btn.disabled=false;btn.textContent=old;}});
 const today=new Date(),first=new Date(today.getFullYear(),today.getMonth(),1),last=new Date(today.getFullYear(),today.getMonth()+1,0);const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");$("fromDate").value=iso(first);$("toDate").value=iso(last);loadAds();
 </script></body></html>
