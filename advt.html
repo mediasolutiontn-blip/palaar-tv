@@ -27,9 +27,13 @@ body{
 header{
   padding:20px 5%;background:#111827;
   border-bottom:2px solid var(--gold);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
 }
 header h2{margin:0;color:var(--gold)}
 header p{margin:7px 0 0;color:#b7c8e4}
+.header-links{display:flex;gap:9px;flex-wrap:wrap}
+.header-links a{display:inline-block;padding:10px 15px;border-radius:7px;background:var(--gold);color:#111;text-decoration:none;font-weight:bold;font-size:13px}
+.header-links a:hover{opacity:.85}
 main{max-width:1250px;margin:25px auto;padding:0 15px}
 .panel{
   background:var(--panel);border:1px solid #34445e;
@@ -119,7 +123,13 @@ textarea{min-height:75px}
 </style>
 </head>
 <body>
-<header><h2 id="adminHeading">PALAAR TV / NILA TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></header>
+<header>
+<div><h2 id="adminHeading">PALAAR TV / NILA TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></div>
+<nav class="header-links">
+<a href="advertisement-report.html">MONTHLY REPORT</a>
+<a href="index.html">LIVE PAGE</a>
+</nav>
+</header>
 <main>
 <div id="dashboard">
 <div class="notice"><b>முக்கிய குறிப்பு:</b> விளம்பர விவரங்கள் Firebase Firestore-ல் சேமிக்கப்படும். PALAAR TV மற்றும் NILA TV விளம்பரங்கள் தனித்தனியாக நிர்வகிக்கப்படும்.</div>
