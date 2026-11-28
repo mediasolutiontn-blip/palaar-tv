@@ -113,32 +113,15 @@ textarea{min-height:75px}
 }
 </style>
 <style>
-#loginScreen{max-width:430px;margin:55px auto;padding:28px;background:#151e2e;border:1px solid #8b7025;border-radius:14px;box-shadow:0 12px 35px #0008}
-#loginScreen h2{text-align:center;color:#ffc940;margin-top:0}
-#loginScreen button{width:100%;margin-top:14px;background:#ffc940;color:#111}
-#loginError{color:#ff8888;min-height:20px;margin-top:10px;font-size:13px}
-#logoutBtn{float:right;background:#293951;color:#fff}
 #dashboard[hidden]{display:none!important}
 .statusline{background:#10253a;color:#d8ebff;padding:10px;border-radius:8px;margin-top:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header><button id="logoutBtn" type="button" onclick="logoutAdmin()" hidden>LOGOUT</button><h2 id="adminHeading">PALAAR TV / NILA TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></header>
-<section id="loginScreen">
-<h2>PALAAR TV</h2>
-<p style="text-align:center;color:#b7c8e4">ADMIN LOGIN</p>
-<form id="loginForm">
-<label for="loginUsername">USERNAME</label>
-<input id="loginUsername" autocomplete="username" placeholder="Enter username" required>
-<label for="loginPassword" style="margin-top:14px">PASSWORD</label>
-<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
-<button type="submit" id="loginButton">LOGIN</button>
-<div id="loginError" role="alert"></div>
-</form>
-</section>
+<header><h2 id="adminHeading">PALAAR TV / NILA TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></header>
 <main>
-<div id="dashboard" hidden>
+<div id="dashboard">
 <div class="notice"><b>முக்கிய குறிப்பு:</b> விளம்பர விவரங்கள் Firebase Firestore-ல் சேமிக்கப்படும். PALAAR TV மற்றும் NILA TV விளம்பரங்கள் தனித்தனியாக நிர்வகிக்கப்படும்.</div>
 <div class="panel"><h3>Channel தேர்வு</h3><div class="tabs" id="channelTabs"><button type="button" class="active" onclick="selectChannel('PALAAR TV',this)">PALAAR TV</button><button type="button" onclick="selectChannel('NILA TV',this)">NILA TV</button></div></div>
 
@@ -212,34 +195,14 @@ function dayDiff(a,b){return Math.round((b-a)/86400000)}
 function getStats(a){const t=todayDate(),st=parseDate(a.startAt),en=parseDate(a.endAt),total=dayDiff(st,en)+1,elapsed=Math.max(0,Math.min(total,dayDiff(st,t)+1)),remaining=Math.max(0,dayDiff(t,en));let status="RUNNING";if(t<st)status="UPCOMING";else if(t>en)status="EXPIRED";return{total,elapsed,remaining,status}}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function generateInvoice(){return"PTV-"+Date.now().toString().slice(-9)}
-const ADMIN_LOGIN_EMAIL="mediasolution.tn@gmail.com";
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
-auth.onAuthStateChanged(async user=>{
- if(user && user.isAnonymous){await auth.signOut();return;}
- const allowed=!!(user && user.email===ADMIN_LOGIN_EMAIL);
- $("loginScreen").hidden=allowed;
- $("dashboard").hidden=!allowed;
- $("logoutBtn").hidden=!allowed;
- if(allowed){
-  try{await migrateOldBrowserData();loadContacts();listenAds();}
-  catch(e){$("adList").innerHTML='<div class="empty">தரவை ஏற்ற முடியவில்லை: '+esc(e.message)+'</div>';}
- }
-});
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const username=$("loginUsername").value.trim();
- const password=$("loginPassword").value;
- $("loginError").textContent="";
- if(username!=="admin"){$("loginError").textContent="Username சரியாக இல்லை.";return;}
- $("loginButton").disabled=true;$("loginButton").textContent="PLEASE WAIT...";
- try{
-  await auth.signInWithEmailAndPassword(ADMIN_LOGIN_EMAIL,password);
- }catch(err){
-  $("loginError").textContent=err.code==="auth/user-not-found"||err.code==="auth/invalid-credential"||err.code==="auth/wrong-password"?"Username அல்லது Password தவறாக உள்ளது.":"Login செய்ய முடியவில்லை: "+err.message;
- }finally{$("loginButton").disabled=false;$("loginButton").textContent="LOGIN";}
-});
-async function logoutAdmin(){if(unsubscribeAds){unsubscribeAds();unsubscribeAds=null;}await auth.signOut();}
-function startDashboard(){ /* Firebase Auth state listener controls access. */ }
+function startDashboard(){
+ auth.signInAnonymously().then(async()=>{
+  await migrateOldBrowserData();
+  loadContacts();listenAds();
+ }).catch(e=>{
+  document.getElementById("adList").innerHTML='<div class="empty">Firebase Anonymous Authentication-ஐ Enable செய்யவும். '+esc(e.message)+'</div>';
+ });
+}
 function listenAds(){if(unsubscribeAds)unsubscribeAds();unsubscribeAds=db.collection("advertisements").onSnapshot(snap=>{ads=snap.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.recordType!=="system");render()},e=>alert("Firebase தரவைப் பெற முடியவில்லை: "+e.message))}
 async function migrateOldBrowserData(){
  const doneKey="palaartv_firebase_migration_v1";
@@ -422,7 +385,7 @@ function render(){
 </div></article>`
  }).join("")
 }
-// Dashboard access is controlled by Firebase Email/Password Authentication.
+startDashboard();
 </script>
 </body>
 </html>
