@@ -266,15 +266,15 @@ End Date: ${dateFormat(a.endAt)}`}
 function reminderMessage(a){
  const s=getStats(a);
  const days=s.status==="EXPIRED"?0:s.remaining;
- return`THIS IS REMINDER
+ return`🔔 THIS IS REMINDER ⏰
 Dear ${a.customerName},
-Your advertisement reminder:
+Thank You For Your Cooperation
 Advertisement: ${a.name}
 Channel: ${a.channel||"PALAAR TV"}
 Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}
 Advertisement ends in ${days} day${days===1?"":"s"}.
-மேலும் விபரங்களுக்கு  📞 900 360 430 1-ஐ தொடர்பு கொள்ளவும்👍.`;
+ விபரங்களுக்கு  📞 900 360 430 1-ஐ தொடர்பு கொள்ளவும்👍.`;
 }
 function waLink(phone,msg){
  const n=String(phone||"").replace(/\D/g,"");
