@@ -29,6 +29,17 @@ const CATEGORIES=["SCROLLING AD","VISUAL AD","FLASH NEWS AD","S-LOGO AD","SPECIA
 const $=id=>document.getElementById(id);let ads=[],ready=false;
 function esc(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(v){if(!v)return"—";const p=String(v).slice(0,10).split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:String(v);}
+function dayCounts(startValue,endValue){
+ const startParts=String(startValue||"").slice(0,10).split("-").map(Number);
+ const endParts=String(endValue||"").slice(0,10).split("-").map(Number);
+ if(startParts.length!==3||endParts.length!==3||!startParts[0]||!endParts[0])return{total:"—",passed:"—"};
+ const start=new Date(startParts[0],startParts[1]-1,startParts[2]);
+ const end=new Date(endParts[0],endParts[1]-1,endParts[2]);
+ const today=new Date();today.setHours(0,0,0,0);
+ const total=Math.max(1,Math.round((end-start)/86400000)+1);
+ const passed=today<start?0:Math.min(total,Math.max(0,Math.round((today-start)/86400000)+1));
+ return{total,passed};
+}
 function status(msg,error=false){$("status").textContent=msg;$("status").style.background=error?"#fff0f0":"#eff5fc";$("status").style.color=error?"#a51d28":"#294766";}
 async function loadAds(){try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);await firebase.auth().signInAnonymously();const snap=await firebase.firestore().collection("advertisements").get();ads=snap.docs.map(d=>({id:d.id,...d.data()}));ready=true;status("Firebase connected. "+ads.length+" advertisement records loaded.");}catch(e){console.error(e);status("Firebase data could not be loaded: "+(e.message||e),true);}}
 function viewReport(){
@@ -40,8 +51,8 @@ function viewReport(){
  $("period").textContent="Report Period: "+dateText(from)+" to "+dateText(to);
  let total=0,html="";
  CATEGORIES.forEach(cat=>{const list=selected.filter(a=>String(a.category||"").toUpperCase().trim()===cat).sort((a,b)=>String(a.startAt).localeCompare(String(b.startAt))||String(a.name||"").localeCompare(String(b.name||"")));total+=list.length;
- html+='<section class="category"><h3>'+esc(cat)+' <span>– '+list.length+' Ads</span></h3><div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Customer Name</th><th>Start Date</th><th>End Date</th></tr></thead><tbody>';
- html+=list.length?list.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.customerName)+'</td><td>'+dateText(a.startAt)+'</td><td>'+dateText(a.endAt)+'</td></tr>').join(""):'<tr><td class="empty" colspan="5">No advertisements in this category for the selected period.</td></tr>';
+ html+='<section class="category"><h3>'+esc(cat)+' <span>– '+list.length+' Ads</span></h3><div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Customer Name</th><th>Start Date</th><th>Total Days</th><th>Days Passed</th><th>End Date</th></tr></thead><tbody>';
+ html+=list.length?list.map((a,i)=>{const days=dayCounts(a.startAt,a.endAt);return'<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.customerName)+'</td><td>'+dateText(a.startAt)+'</td><td>'+days.total+'</td><td>'+days.passed+'</td><td>'+dateText(a.endAt)+'</td></tr>';}).join(""):'<tr><td class="empty" colspan="7">No advertisements in this category for the selected period.</td></tr>';
  html+='</tbody></table></div></section>';
  });
  $("categoryReports").innerHTML=html;$("totalLine").textContent="TOTAL ADVERTISEMENTS: "+total;
