@@ -25,7 +25,7 @@ main{max-width:1250px;margin:24px auto;padding:0 15px 35px}.panel{background:#ff
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",authDomain:"palaar-tv-advt.firebaseapp.com",projectId:"palaar-tv-advt",storageBucket:"palaar-tv-advt.firebasestorage.app",messagingSenderId:"234087942680",appId:"1:234087942680:web:3782c8b7934fc8a685916d"};
-const CATEGORIES=["SCROLLING AD","VISUAL AD","FLASH NEWS AD","S-LOGO AD","SPECIAL PROGRAM AD"];
+const CATEGORIES=["VISUAL AD","SCROLLING AD","FLASH NEWS AD","S-LOGO AD","SPECIAL PROGRAM AD"];
 const $=id=>document.getElementById(id);let ads=[],ready=false;
 function esc(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(v){if(!v)return"—";const p=String(v).slice(0,10).split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:String(v);}
