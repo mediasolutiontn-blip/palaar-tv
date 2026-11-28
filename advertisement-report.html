@@ -51,8 +51,8 @@ function viewReport(){
  $("period").textContent="Report Period: "+dateText(from)+" to "+dateText(to);
  let total=0,html="";
  CATEGORIES.forEach(cat=>{const list=selected.filter(a=>String(a.category||"").toUpperCase().trim()===cat).sort((a,b)=>String(a.startAt).localeCompare(String(b.startAt))||String(a.name||"").localeCompare(String(b.name||"")));total+=list.length;
- html+='<section class="category"><h3>'+esc(cat)+' <span>– '+list.length+' Ads</span></h3><div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Customer Name</th><th>Start Date</th><th>Total Days</th><th>Days Passed</th><th>End Date</th></tr></thead><tbody>';
- html+=list.length?list.map((a,i)=>{const days=dayCounts(a.startAt,a.endAt);return'<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.customerName)+'</td><td>'+dateText(a.startAt)+'</td><td>'+days.total+'</td><td>'+days.passed+'</td><td>'+dateText(a.endAt)+'</td></tr>';}).join(""):'<tr><td class="empty" colspan="7">No advertisements in this category for the selected period.</td></tr>';
+ html+='<section class="category"><h3>'+esc(cat)+' <span>– '+list.length+' Ads</span></h3><div class="tablewrap"><table><thead><tr><th>S.No</th><th>Advertisement Name</th><th>Customer Name</th><th>Start Date</th><th>End Date</th><th>Total Days</th><th>Days Passed</th></tr></thead><tbody>';
+ html+=list.length?list.map((a,i)=>{const days=dayCounts(a.startAt,a.endAt);return'<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.customerName)+'</td><td>'+dateText(a.startAt)+'</td><td>'+dateText(a.endAt)+'</td><td>'+days.total+'</td><td>'+days.passed+'</td></tr>';}).join(""):'<tr><td class="empty" colspan="7">No advertisements in this category for the selected period.</td></tr>';
  html+='</tbody></table></div></section>';
  });
  $("categoryReports").innerHTML=html;$("totalLine").textContent="TOTAL ADVERTISEMENTS: "+total;
