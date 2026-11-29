@@ -263,10 +263,10 @@ function getContacts(){return{admin:$("adminPhone").value.trim(),md:$("mdPhone")
 const livePageUrl="https://mediasolutiontn-blip.github.io/palaar-tv/";
 const palaartvWatchUrl=livePageUrl+"?channel=palaartv";
 const nilatvWatchUrl=livePageUrl+"?channel=nilatv";
-function watchLinksText(){return "\n\nWATCH ON TV\nWATCH ON PALAAR TV: "+palaartvWatchUrl+"\nWATCH ON NILA TV: "+nilatvWatchUrl}
+function watchLinksText(){return "\n\nON LINE\nWATCH ON PALAAR TV: "+palaartvWatchUrl+"\nWATCH ON NILA TV: "+nilatvWatchUrl}
 function addWatchLinksToPdf(pdf,y){
  const x=14,lineGap=7;
- pdf.setFont(undefined,"bold");pdf.setTextColor(20,20,20);pdf.text("WATCH ON TV",x,y);
+ pdf.setFont(undefined,"bold");pdf.setTextColor(20,20,20);pdf.text("ON LINE",x,y);
  let yy=y+lineGap;
  pdf.setFont(undefined,"normal");pdf.setTextColor(0,80,180);
  pdf.textWithLink("WATCH ON PALAAR TV",x,yy,{url:palaartvWatchUrl});
