@@ -448,7 +448,8 @@ document.querySelectorAll(".channel-list button")
 document.querySelector(
     `.channel-list button[onclick="changeChannel('${channel}')"]`
 ).classList.add("active");}
-changeChannel('palaartv');</script>
+const requestedChannel=new URLSearchParams(window.location.search).get("channel");
+changeChannel(requestedChannel==="nilatv"?"nilatv":"palaartv");</script>
 </main>
 
 <footer>
