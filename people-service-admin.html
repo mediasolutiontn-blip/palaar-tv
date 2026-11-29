@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>மக்கள் சேவை – Admin Dashboard</title>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",authDomain:"palaar-tv-advt.firebaseapp.com",projectId:"palaar-tv-advt",storageBucket:"palaar-tv-advt.firebasestorage.app",messagingSenderId:"234087942680",appId:"1:234087942680:web:3782c8b7934fc8a685916d"};
@@ -17,18 +16,14 @@ button{border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:poin
 </style></head><body>
 <header><h2>PALAAR TV – மக்கள் சேவை Dashboard</h2><a href="people-service.html">PUBLIC PAGE</a></header>
 <main>
-<section class="panel" id="loginPanel"><h3>Admin Login</h3><p class="muted">அங்கீகரிக்கப்பட்ட நிர்வாகக் கணக்கின் Email மற்றும் Password பயன்படுத்தவும்.</p><div class="grid"><div><label>Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><div class="actions"><button class="primary" onclick="login()">Login</button></div><div id="loginStatus" class="status"></div></section>
-<div id="app" class="hidden">
-<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>நிர்வாக கட்டுப்பாடு</h3><button onclick="logout()">Logout</button></div><p class="muted">Category மற்றும் அதற்கான தொடர்பு விவரங்களை இங்கே சேர்க்கலாம். மாற்றங்கள் Public Page-ல் உடனடியாகத் தெரியும்.</p></section>
+<div id="app">
+<section class="panel"><h3>நிர்வாக கட்டுப்பாடு</h3><p class="muted">Login / Username / Password இல்லாமல் இப்போது நேரடியாக நிர்வகிக்கலாம். Category மற்றும் தொடர்பு விவரங்களில் செய்யும் மாற்றங்கள் Public Page-ல் உடனடியாகத் தெரியும்.</p><div id="adminStatus" class="status">தகவல்கள் ஏற்றப்படுகின்றன...</div></section>
 <section class="panel"><h3>Category சேர்க்க / திருத்த</h3><input type="hidden" id="catEdit"><div class="grid"><div><label>Category பெயர்</label><input id="catName" placeholder="உதா: துணிக்கடைகள்"></div><div><label>Icon / Emoji</label><input id="catIcon" placeholder="👕"></div><div><label>வரிசை எண்</label><input id="catOrder" type="number" value="100"></div></div><div class="actions"><button class="primary" onclick="saveCategory()">Category சேமிக்க</button><button onclick="resetCategory()">புதிய Category</button></div><div id="categoryList"></div></section>
 <section class="panel"><h3>தொடர்பு எண் சேர்க்க / திருத்த</h3><input type="hidden" id="contactEdit"><div class="grid"><div><label>Category</label><select id="contactCategory"></select></div><div><label>அலுவலகம் / கடை / நபர் பெயர்</label><input id="contactName" placeholder="பெயர்"></div><div><label>தொலைபேசி எண்</label><input id="contactPhone" type="tel" placeholder="10 இலக்க எண்"></div><div><label>முகவரி / பகுதி</label><input id="contactAddress" placeholder="ஊர் / பகுதி"></div><div style="grid-column:1/-1"><label>கூடுதல் விவரம்</label><textarea id="contactDetails" placeholder="நேரம், சேவை விவரம் போன்றவை"></textarea></div></div><div class="actions"><button class="primary" onclick="saveContact()">தொடர்பு விவரத்தைச் சேமிக்க</button><button onclick="resetContact()">புதிய விவரம்</button></div><div id="contactList"></div></section>
 </div></main>
 <script>
-const auth=firebase.auth();let categories=[],contacts=[];
+let categories=[],contacts=[];
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function login(){auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value).catch(e=>$("loginStatus").textContent="Login தோல்வி: "+e.message)}
-function logout(){auth.signOut()}
-auth.onAuthStateChanged(user=>{$("loginPanel").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);if(user)startData();else stopData()});
 let unsubCats=null,unsubContacts=null,seedingDefaults=false;
 function stopData(){if(unsubCats)unsubCats();if(unsubContacts)unsubContacts();unsubCats=unsubContacts=null}
 const defaultCategories=[
@@ -46,8 +41,8 @@ const defaultCategories=[
 ["வழக்கறிஞர் / சட்ட ஆலோசனை","⚖️"],["ஆவண எழுத்தர் / பத்திரப் பதிவு சேவை","📝"],["காப்பீடு / வங்கி கடன் சேவை","📑"],["வேலைவாய்ப்பு / தொழில் பயிற்சி மையம்","💼"],["தையல் / டெய்லரிங்","🧵"],["சலூன் / அழகு நிலையம்","💇"],
 ["சலவை / அயர்னிங் சேவை","👔"],["கழிவுநீர் / செப்டிக் டேங்க் சுத்தம்","🚛"],["பூச்சி கட்டுப்பாடு சேவை","🦟"],["வீட்டு உபயோகப் பொருள் பழுது பார்க்கும் சேவை","🧰"]
 ];
-async function seedDefaultCategories(){if(seedingDefaults)return;seedingDefaults=true;try{const col=db.collection("serviceCategories"),snap=await col.get(),existing=new Set(snap.docs.map(d=>d.id)),batch=db.batch();let added=0;defaultCategories.forEach((x,i)=>{const id="service-"+String(i+1).padStart(3,"0");if(!existing.has(id)){batch.set(col.doc(id),{name:x[0],icon:x[1],sortOrder:(i+1)*10,active:true,createdAt:Date.now(),updatedAt:Date.now()});added++}});if(added)await batch.commit()}catch(e){$("loginStatus").textContent="தொடக்க கேட்டகிரிகளைச் சேர்க்க முடியவில்லை: "+e.message}finally{seedingDefaults=false}}
-function startData(){stopData();unsubCats=db.collection("serviceCategories").onSnapshot(s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));renderCategories();fillSelect();seedDefaultCategories()},e=>alert("Category தரவைப் பெற முடியவில்லை: "+e.message));unsubContacts=db.collection("serviceContacts").onSnapshot(s=>{contacts=s.docs.map(d=>({id:d.id,...d.data()}));renderContacts()},e=>alert("தொடர்பு விவரங்களைப் பெற முடியவில்லை: "+e.message))}
+async function seedDefaultCategories(){if(seedingDefaults)return;seedingDefaults=true;try{const col=db.collection("serviceCategories"),snap=await col.get(),existing=new Set(snap.docs.map(d=>d.id)),batch=db.batch();let added=0;defaultCategories.forEach((x,i)=>{const id="service-"+String(i+1).padStart(3,"0");if(!existing.has(id)){batch.set(col.doc(id),{name:x[0],icon:x[1],sortOrder:(i+1)*10,active:true,createdAt:Date.now(),updatedAt:Date.now()});added++}});if(added)await batch.commit()}catch(e){$("adminStatus").textContent="தொடக்க கேட்டகிரிகளைச் சேர்க்க முடியவில்லை: "+e.message}finally{seedingDefaults=false}}
+function startData(){stopData();unsubCats=db.collection("serviceCategories").onSnapshot(s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));renderCategories();fillSelect();seedDefaultCategories();$("adminStatus").textContent="Firebase இணைக்கப்பட்டது. கேட்டகிரிகள்: "+categories.length},e=>{$("adminStatus").textContent="Category தரவைப் பெற முடியவில்லை: "+e.message});unsubContacts=db.collection("serviceContacts").onSnapshot(s=>{contacts=s.docs.map(d=>({id:d.id,...d.data()}));renderContacts()},e=>{$("adminStatus").textContent="தொடர்பு விவரங்களைப் பெற முடியவில்லை: "+e.message})}
 function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9\u0B80-\u0BFF]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"category-"+Date.now()}
 async function saveCategory(){const id=$("catEdit").value,name=$("catName").value.trim();if(!name)return alert("Category பெயரை உள்ளிடவும்.");const data={name,icon:$("catIcon").value.trim()||"📌",sortOrder:Number($("catOrder").value||100),active:true,updatedAt:Date.now()};try{if(id)await db.collection("serviceCategories").doc(id).update(data);else{const newId=slug(name);const ref=db.collection("serviceCategories").doc(newId);const old=await ref.get();if(old.exists)return alert("இந்த Category ஏற்கனவே உள்ளது.");await ref.set({...data,createdAt:Date.now()})}resetCategory()}catch(e){alert("சேமிக்க முடியவில்லை: "+e.message)}}
 function editCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;$("catEdit").value=id;$("catName").value=c.name;$("catIcon").value=c.icon||"";$("catOrder").value=c.sortOrder||100;window.scrollTo({top:0,behavior:"smooth"})}
@@ -60,4 +55,4 @@ function editContact(id){const c=contacts.find(x=>x.id===id);if(!c)return;$("con
 async function deleteContact(id){if(!confirm("இந்த தொடர்பு விவரத்தை நீக்கவா?"))return;await db.collection("serviceContacts").doc(id).delete()}
 function resetContact(){$("contactEdit").value="";$("contactName").value="";$("contactPhone").value="";$("contactAddress").value="";$("contactDetails").value=""}
 function renderContacts(){$("contactList").innerHTML=contacts.slice().sort((a,b)=>(a.categoryName||"").localeCompare(b.categoryName||"","ta")).map(c=>'<div class="item"><strong>'+esc(c.categoryName)+' – '+esc(c.name)+'</strong><div>'+esc(c.phone)+' '+(c.address?'| '+esc(c.address):'')+'</div><div class="actions"><button onclick="editContact(\''+c.id+'\')">Edit</button><button class="danger" onclick="deleteContact(\''+c.id+'\')">Delete</button></div></div>').join("")||'<p class="muted">தொடர்பு எண்கள் இன்னும் சேர்க்கப்படவில்லை.</p>'}
-</script></body></html>
+</script><script>startData();</script></body></html>
