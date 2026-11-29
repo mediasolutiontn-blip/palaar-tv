@@ -46,7 +46,7 @@ main{max-width:1160px;margin:0 auto;padding:26px 18px 55px}
 .cat-arrow{align-self:flex-end;color:var(--teal);font-size:18px;margin-top:-18px}
 .empty,.loading{background:#fff;border:1px dashed #b9d6cc;border-radius:14px;padding:24px;text-align:center;color:var(--muted);grid-column:1/-1}
 .detail-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #163b3510}
-.back{border:0;background:var(--mint);color:var(--teal-dark);padding:9px 13px;border-radius:9px;font-weight:700;cursor:pointer;font-family:inherit}
+.back{border:0;background:#d92d20;color:#fff;padding:9px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 3px 9px #d92d2030}.back:hover{background:#b42318}
 .detail-title{display:flex;align-items:center;gap:12px;margin:18px 0}
 .detail-icon{width:52px;height:52px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:27px}
 .detail-title h2{margin:0;font-size:21px}
@@ -84,7 +84,7 @@ footer{background:#103f3b;color:#d4eee6;text-align:center;padding:22px 15px;font
     <div id="categories" class="grid"><div class="loading">சேவை விவரங்கள் ஏற்றப்படுகின்றன...</div></div>
   </section>
   <section id="detailView" class="detail-panel" hidden>
-    <button class="back" onclick="showCategories()">← அனைத்து சேவைகளும்</button>
+    <button class="back" onclick="showCategories()">← பின் செல்</button>
     <div class="detail-title"><span class="detail-icon" id="detailIcon">📌</span><div><h2 id="detailTitle"></h2><p>தொடர்பு விவரங்கள்</p></div></div>
     <div id="contacts" class="contact-grid"></div>
   </section>
