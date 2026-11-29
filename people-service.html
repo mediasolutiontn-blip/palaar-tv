@@ -1,54 +1,117 @@
 <!DOCTYPE html>
-<html lang="ta"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>மக்கள் சேவை மையம் - PALAAR TV</title>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f75">
+<title>மக்கள் சேவை மையம் | PALAAR TV</title>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDaulig4k-Oq0ZCTZbIovL1Mx84iU4oXfo",authDomain:"palaar-tv-advt.firebaseapp.com",projectId:"palaar-tv-advt",storageBucket:"palaar-tv-advt.firebasestorage.app",messagingSenderId:"234087942680",appId:"1:234087942680:web:3782c8b7934fc8a685916d"};
 firebase.initializeApp(firebaseConfig);const db=firebase.firestore();
 </script>
 <style>
-:root{--bg:#080b12;--panel:#151e2e;--card:#202e43;--gold:#ffcc33;--line:#34445e;--text:#f5f7fb;--muted:#b7c8e4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:#111827;padding:18px 5%;border-bottom:2px solid #d4a52c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h2{margin:0;color:var(--gold)}header a{color:#111;background:var(--gold);padding:10px 14px;border-radius:7px;text-decoration:none;font-weight:bold}
-main{max-width:1200px;margin:25px auto;padding:0 15px}.intro,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
-.intro h1{color:var(--gold);margin:0 0 8px}.muted{color:var(--muted)}
-.search{width:100%;padding:13px;border-radius:8px;border:1px solid #465873;background:#0e1623;color:white;font-size:16px;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 10px;text-align:center;cursor:pointer;color:white;min-height:112px}
-.cat:hover,.cat.active{border-color:var(--gold);background:#293951}.cat .ico{font-size:28px;display:block;margin-bottom:8px}.cat b{font-size:14px}
-.contact{background:#111a29;border:1px solid var(--line);border-radius:10px;padding:15px;margin:10px 0}
-.contact h3{margin:0 0 7px;color:var(--gold)}.contact p{margin:5px 0;color:var(--muted);line-height:1.5}
-.call{display:inline-block;margin-top:9px;background:#168c51;color:white;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:7px}
-.back{background:#293951;color:white;border:0;padding:9px 13px;border-radius:7px;font-weight:bold;cursor:pointer;margin-bottom:12px}
-footer{text-align:center;color:#999;padding:24px}
-@media(max-width:600px){header{justify-content:center;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body>
-<header><h2>PALAAR TV – மக்கள் சேவை மையம்</h2><a href="index.html">LIVE PAGE</a></header>
-<main><section class="intro"><h1>மக்கள் சேவை மையம்</h1><p class="muted">தமிழ்நாட்டு மக்களுக்கான அவசர உதவிகள், அரசு அலுவலகங்கள், மருத்துவம், கடைகள் மற்றும் உள்ளூர் சேவைகளின் தொடர்பு விவரங்கள்.</p></section>
-<input id="search" class="search" placeholder="கேட்டகிரி அல்லது சேவையைத் தேடுங்கள்..." oninput="filterCategories()">
-<section id="categoryView" class="panel"><h2 style="color:var(--gold);margin-top:0">சேவை கேட்டகிரிகள்</h2><div id="categories" class="grid">தகவல்கள் ஏற்றப்படுகின்றன...</div></section>
-<section id="detailView" class="panel" hidden><button class="back" onclick="showCategories()">← அனைத்து கேட்டகிரிகளும்</button><h2 id="detailTitle" style="color:var(--gold)"></h2><div id="contacts"></div></section>
-</main><footer>© 2026 MEDIA SOLUTION | PALAAR TV</footer>
+:root{--teal:#087f75;--teal-dark:#075e58;--mint:#e8f6f2;--ink:#183b3a;--muted:#657b79;--paper:#f5f8f6;--line:#dce9e4;--white:#fff;--orange:#f2a33a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Tamil","Latha",Arial,sans-serif}
+a{color:inherit}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--teal-dark);font-size:18px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 12px #087f752b}
+.live-link{background:var(--teal);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(120deg,#075e58,#0b9282 62%,#27aa91);color:#fff;padding:36px 20px 42px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:7%;top:-135px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.hero-inner{max-width:1160px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:1.5px;color:#c5f4e8;font-weight:700}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:9px 0 8px;line-height:1.35}
+.hero p{margin:0;color:#e0f7f0;font-size:15px;max-width:700px;line-height:1.8}
+.hero-points{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.hero-points span{border:1px solid #ffffff55;background:#ffffff15;border-radius:30px;padding:7px 12px;font-size:12px}
+main{max-width:1160px;margin:0 auto;padding:26px 18px 55px}
+.search-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 8px 24px #163b3510;margin-top:-2px}
+.search-label{font-size:13px;font-weight:800;color:var(--ink);display:block;margin-bottom:9px}
+.search-wrap{display:flex;align-items:center;gap:10px;background:#f5faf7;border:1px solid #d9e9e2;border-radius:12px;padding:0 13px}
+.search-wrap span{font-size:19px}
+.search{width:100%;border:0;outline:0;background:transparent;padding:14px 0;font-size:15px;color:var(--ink);font-family:inherit}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 2px 14px}
+.section-head h2{font-size:20px;margin:0;color:var(--ink)}
+.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.count{font-size:12px;color:var(--teal-dark);background:var(--mint);border-radius:30px;padding:7px 11px;white-space:nowrap;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.cat{border:1px solid var(--line);border-radius:15px;background:#fff;min-height:138px;padding:17px 12px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .18s,box-shadow .18s,border-color .18s;font-family:inherit}
+.cat:hover{transform:translateY(-3px);border-color:#80c9b9;box-shadow:0 10px 22px #0b71631a}
+.cat-top{width:43px;height:43px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:24px}
+.cat b{font-size:14px;line-height:1.5;margin-top:12px}
+.cat-arrow{align-self:flex-end;color:var(--teal);font-size:18px;margin-top:-18px}
+.empty,.loading{background:#fff;border:1px dashed #b9d6cc;border-radius:14px;padding:24px;text-align:center;color:var(--muted);grid-column:1/-1}
+.detail-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #163b3510}
+.back{border:0;background:var(--mint);color:var(--teal-dark);padding:9px 13px;border-radius:9px;font-weight:700;cursor:pointer;font-family:inherit}
+.detail-title{display:flex;align-items:center;gap:12px;margin:18px 0}
+.detail-icon{width:52px;height:52px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:27px}
+.detail-title h2{margin:0;font-size:21px}
+.detail-title p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px}
+.contact{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fcfefd}
+.contact h3{font-size:16px;color:var(--teal-dark);margin:0 0 10px}
+.contact p{font-size:13px;line-height:1.7;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+.call{display:inline-flex;align-items:center;gap:7px;margin-top:9px;background:var(--teal);color:#fff;text-decoration:none;padding:10px 15px;border-radius:9px;font-size:13px;font-weight:800}
+footer{background:#103f3b;color:#d4eee6;text-align:center;padding:22px 15px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:600px){.topbar{padding:11px 14px}.brand{font-size:15px}.brand-mark{width:37px;height:37px}.hero{padding:28px 18px 34px}.hero p{font-size:14px}main{padding:20px 13px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{min-height:126px;padding:13px 11px}.cat b{font-size:13px}.section-head h2{font-size:18px}.detail-panel{padding:14px}.contact-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">🤝</span><span>PALAAR TV <small style="display:block;color:#77918b;font-size:10px;font-weight:600;letter-spacing:1px">மக்கள் சேவை மையம்</small></span></div>
+  <a class="live-link" href="index.html">← LIVE PAGE</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">PALAAR TV • COMMUNITY DIRECTORY</div>
+    <h1>மக்கள் சேவை மையம்</h1>
+    <p>உங்கள் ஊரில் உங்களுக்குத் தேவையான சேவைகள், கடைகள், அரசு அலுவலகங்கள் மற்றும் தொடர்பு எண்களை ஒரே இடத்தில் எளிதாகக் கண்டறியுங்கள்.</p>
+    <div class="hero-points"><span>✓ உள்ளூர் சேவைகள்</span><span>✓ எளிய தேடல்</span><span>✓ நேரடி தொலைபேசி அழைப்பு</span></div>
+  </div>
+</section>
+<main>
+  <section class="search-panel">
+    <label class="search-label" for="search">உங்களுக்குத் தேவையான சேவையைத் தேடுங்கள்</label>
+    <div class="search-wrap"><span>⌕</span><input id="search" class="search" placeholder="உதா: மருத்துவமனை, கேபிள் டிவி, வாட்டர் சர்வீஸ்..." oninput="filterCategories()"></div>
+  </section>
+  <section id="categoryView">
+    <div class="section-head"><div><h2>சேவைப் பிரிவுகள்</h2><p>உங்களுக்குத் தேவையான பிரிவைத் தேர்வு செய்யுங்கள்</p></div><span id="categoryCount" class="count">ஏற்றப்படுகிறது...</span></div>
+    <div id="categories" class="grid"><div class="loading">சேவை விவரங்கள் ஏற்றப்படுகின்றன...</div></div>
+  </section>
+  <section id="detailView" class="detail-panel" hidden>
+    <button class="back" onclick="showCategories()">← அனைத்து சேவைகளும்</button>
+    <div class="detail-title"><span class="detail-icon" id="detailIcon">📌</span><div><h2 id="detailTitle"></h2><p>தொடர்பு விவரங்கள்</p></div></div>
+    <div id="contacts" class="contact-grid"></div>
+  </section>
+</main>
+<footer>© 2026 MEDIA SOLUTION | PALAAR TV – மக்கள் சேவை மையம்</footer>
 <script>
-const defaults=[
-["அவசர உதவிகள்","🚨"],["காவல்துறை","👮"],["தீயணைப்புத் துறை","🚒"],["ஆம்புலன்ஸ்","🚑"],["பெண்கள் உதவி மையம்","👩"],["குழந்தைகள் பாதுகாப்பு","🧒"],["முதியோர் பராமரிப்பு","👴"],["பேரிடர் மேலாண்மை","🆘"],
-["மாவட்ட ஆட்சியர் அலுவலகம்","🏛️"],["RDO / கோட்டாட்சியர் அலுவலகம்","🏢"],["வட்டாட்சியர் / தாலுகா அலுவலகம்","📄"],["VAO அலுவலகம்","🏘️"],["நகராட்சி அலுவலகம்","🏙️"],["பேரூராட்சி அலுவலகம்","🏘️"],["ஊராட்சி அலுவலகம்","🏡"],["வார்டு உறுப்பினர் / கவுன்சிலர்","🤝"],["நகராட்சி தலைவர்","🎖️"],["MLA / MP அலுவலகம்","🏛️"],
-["அரசு மருத்துவமனை","🏥"],["தனியார் மருத்துவமனை","🏨"],["24 மணி நேர மருத்துவமனை","🚑"],["மெடிக்கல் ஷாப்","💊"],["இரத்த வங்கி","🩸"],["கண் / பல் மருத்துவமனை","🩺"],["கால்நடை மருத்துவமனை","🐾"],
-["துணிக்கடைகள்","👕"],["நகைக்கடைகள்","💍"],["மளிகைக் கடைகள்","🛒"],["காய்கறி / பழக்கடைகள்","🥬"],["மொபைல் கடைகள்","📱"],["எலக்ட்ரிக்கல் / ஹார்டுவேர் கடைகள்","🔌"],["பேக்கரி / உணவகங்கள்","🍽️"],
-["பைக் மெக்கானிக்","🏍️"],["கார் மெக்கானிக்","🚗"],["ஆட்டோ மெக்கானிக்","🛺"],["டயர் / பஞ்சர் கடை","🛞"],["டோயிங் / வாகன மீட்பு","🚚"],["ஆட்டோ / டாக்ஸி சேவை","🚕"],["டிரைவிங் ஸ்கூல் / RTO","🪪"],
-["சினிமா தியேட்டர்கள்","🎬"],["திருமண மண்டபங்கள்","💒"],["சுற்றுலா தலங்கள்","🌳"],["பூங்கா / விளையாட்டு மைதானம்","⚽"],
-["அரசு / தனியார் பள்ளிகள்","🏫"],["கல்லூரிகள் / ITI","🎓"],["பயிற்சி மையங்கள்","📚"],
-["வங்கி / ATM","🏦"],["தபால் நிலையம்","📮"],["ஆதார் / இ-சேவை மையம்","🪪"],["ரேஷன் கடை","🛍️"],["மின்சார வாரியம்","💡"],["குடிநீர் / உள்ளாட்சி சேவை","🚰"],["LPG கேஸ் ஏஜென்சி","🔥"],
-["எலக்ட்ரீஷியன்","🧰"],["பிளம்பர்","🔧"],["கார்பென்டர் / வெல்டிங்","🪚"],["AC / ஃப்ரிட்ஜ் சர்வீஸ்","❄️"],["TV / வாஷிங் மெஷின் சர்வீஸ்","🛠️"],["பெயிண்டர் / கட்டிடத் தொழிலாளர்கள்","🧱"]
-];
 let cats=[],allContacts=[],selected=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderCategories(list=cats){const box=document.getElementById("categories");box.innerHTML=list.length?list.map(c=>'<button class="cat" onclick="openCategory(\''+esc(c.id)+'\')"><span class="ico">'+esc(c.icon||"📌")+'</span><b>'+esc(c.name)+'</b></button>').join(""):'<p class="muted">கேட்டகிரிகள் இன்னும் சேர்க்கப்படவில்லை.</p>'}
-function filterCategories(){const q=document.getElementById("search").value.trim().toLowerCase();renderCategories(cats.filter(c=>c.name.toLowerCase().includes(q)))}
-function openCategory(id){selected=cats.find(c=>c.id===id);if(!selected)return;document.getElementById("categoryView").hidden=true;document.getElementById("search").hidden=true;document.getElementById("detailView").hidden=false;document.getElementById("detailTitle").textContent=selected.name;const items=allContacts.filter(x=>x.categoryId===id&&x.active!==false);document.getElementById("contacts").innerHTML=items.length?items.map(x=>'<article class="contact"><h3>'+esc(x.name)+'</h3>'+(x.address?'<p>📍 '+esc(x.address)+'</p>':'')+(x.details?'<p>'+esc(x.details)+'</p>':'')+'<p>📞 '+esc(x.phone)+'</p><a class="call" href="tel:'+esc(x.phone.replace(/[^0-9+]/g,""))+'">📞 அழைக்க</a></article>').join(""):'<p class="muted">இந்த கேட்டகிரியில் தொடர்பு எண்கள் விரைவில் சேர்க்கப்படும்.</p>'}
-function showCategories(){selected=null;document.getElementById("categoryView").hidden=false;document.getElementById("search").hidden=false;document.getElementById("detailView").hidden=true}
-db.collection("serviceCategories").onSnapshot(s=>{cats=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0)||a.name.localeCompare(b.name,"ta"));renderCategories();if(selected){const keep=cats.find(c=>c.id===selected.id);if(keep)openCategory(keep.id);else showCategories()}},e=>document.getElementById("categories").textContent="தகவல்களைப் பெற முடியவில்லை: "+e.message);
-db.collection("serviceContacts").onSnapshot(s=>{allContacts=s.docs.map(d=>({id:d.id,...d.data()}));if(selected)openCategory(selected.id)},e=>console.error(e));
-</script></body></html>
+function renderCategories(list=cats){
+ const box=document.getElementById("categories");
+ document.getElementById("categoryCount").textContent=list.length+" பிரிவுகள்";
+ box.innerHTML=list.length?list.map(c=>'<button class="cat" onclick="openCategory(\''+esc(c.id)+'\')"><span class="cat-top">'+esc(c.icon||"📌")+'</span><b>'+esc(c.name)+'</b><span class="cat-arrow">↗</span></button>').join(""):'<div class="empty">இந்தத் தேடலுக்கான கேட்டகிரி கிடைக்கவில்லை.</div>';
+}
+function filterCategories(){const q=document.getElementById("search").value.trim().toLowerCase();renderCategories(cats.filter(c=>c.name.toLowerCase().includes(q)));}
+function openCategory(id){
+ selected=cats.find(c=>c.id===id);if(!selected)return;
+ document.getElementById("categoryView").hidden=true;document.querySelector(".search-panel").hidden=true;document.getElementById("detailView").hidden=false;
+ document.getElementById("detailTitle").textContent=selected.name;document.getElementById("detailIcon").textContent=selected.icon||"📌";
+ const items=allContacts.filter(x=>x.categoryId===id&&x.active!==false);
+ document.getElementById("contacts").innerHTML=items.length?items.map(x=>'<article class="contact"><h3>'+esc(x.name)+'</h3>'+(x.address?'<p>📍 '+esc(x.address)+'</p>':'')+(x.details?'<p>'+esc(x.details)+'</p>':'')+'<p>☎ '+esc(x.phone)+'</p><a class="call" href="tel:'+esc(String(x.phone||"").replace(/[^0-9+]/g,""))+'">☎ அழைக்க</a></article>').join(""):'<div class="empty">இந்தப் பிரிவில் தொடர்பு விவரங்கள் இன்னும் சேர்க்கப்படவில்லை.</div>';
+}
+function showCategories(){selected=null;document.getElementById("categoryView").hidden=false;document.querySelector(".search-panel").hidden=false;document.getElementById("detailView").hidden=true;}
+db.collection("serviceCategories").onSnapshot(s=>{
+ cats=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0)||a.name.localeCompare(b.name,"ta"));
+ renderCategories();if(selected){const keep=cats.find(c=>c.id===selected.id);if(keep)openCategory(keep.id);else showCategories();}
+},e=>{document.getElementById("categories").innerHTML='<div class="empty">தகவல்களைப் பெற முடியவில்லை: '+esc(e.message)+'</div>';document.getElementById("categoryCount").textContent="இணைப்பு பிழை";});
+db.collection("serviceContacts").onSnapshot(s=>{allContacts=s.docs.map(d=>({id:d.id,...d.data()}));if(selected)openCategory(selected.id);},e=>console.error("Service contacts:",e));
+</script>
+</body>
+</html>
