@@ -260,6 +260,19 @@ function selectChannel(channel,btn){selectedChannel=channel;$("adminHeading").te
 function channelAds(){return ads.filter(a=>(a.channel||"PALAAR TV")===selectedChannel)}
 function selectCategory(cat,btn){selectedCategory=cat;document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function getContacts(){return{admin:$("adminPhone").value.trim(),md:$("mdPhone").value.trim()}}
+const livePageUrl="https://mediasolutiontn-blip.github.io/palaar-tv/";
+const palaartvWatchUrl=livePageUrl+"?channel=palaartv";
+const nilatvWatchUrl=livePageUrl+"?channel=nilatv";
+function watchLinksText(){return "\n\nWATCH ON TV\nWATCH ON PALAAR TV: "+palaartvWatchUrl+"\nWATCH ON NILA TV: "+nilatvWatchUrl}
+function addWatchLinksToPdf(pdf,y){
+ const x=14,lineGap=7;
+ pdf.setFont(undefined,"bold");pdf.setTextColor(20,20,20);pdf.text("WATCH ON TV",x,y);
+ let yy=y+lineGap;
+ pdf.setFont(undefined,"normal");pdf.setTextColor(0,80,180);
+ pdf.textWithLink("WATCH ON PALAAR TV",x,yy,{url:palaartvWatchUrl});
+ yy+=lineGap;pdf.textWithLink("WATCH ON NILA TV",x,yy,{url:nilatvWatchUrl});
+ pdf.setTextColor(20,20,20);
+}
 function invoiceMessage(a){return`PALAAR TV - ADVERTISEMENT INVOICE
 Invoice Number: ${a.invoiceNumber}
 Customer Name: ${a.customerName}
@@ -270,7 +283,7 @@ Advertisement Name: ${a.name}
 Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}
 Selected Visual Slots: ${a.category==="VISUAL AD"?(a.visualSlots||[]).join(", ")||"Not assigned":"Not applicable"}
-Slot Timings: ${a.category==="VISUAL AD"?(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned":"Not applicable"}`}
+Slot Timings: ${a.category==="VISUAL AD"?(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned":"Not applicable"}${watchLinksText()}`}
 function reminderMessage(a){
  const s=getStats(a);
  const days=s.status==="EXPIRED"?0:s.remaining;
@@ -282,7 +295,7 @@ Channel: ${a.channel||"PALAAR TV"}
 Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}
 Advertisement ends in ${days} day${days===1?"":"s"}.
- விபரங்களுக்கு  📞 900 360 430 1-ஐ தொடர்பு கொள்ளவும்👍.`;
+ விபரங்களுக்கு  📞 900 360 430 1-ஐ தொடர்பு கொள்ளவும்👍.${watchLinksText()}`;
 }
 function waLink(phone,msg){
  const n=String(phone||"").replace(/\D/g,"");
@@ -331,6 +344,7 @@ async function makeInvoicePdf(a){
  const rows=[["Customer Name",a.customerName],["Customer Contact Number",a.customerPhone],["Channel Name",a.channel||"PALAAR TV"],["Advertisement Category",a.category],["Advertisement Name",a.name],["Start Date",dateFormat(a.startAt)],["End Date",dateFormat(a.endAt)]];if(a.category==="VISUAL AD"){rows.push(["Selected Slot(s)",(a.visualSlots||[]).join(", ")||"Not assigned"]);(a.visualSlots||[]).forEach(s=>rows.push([s+" Timings",visualSlotTimings[s]||"Timing not set"]))}
  let y=92;
  for(const r of rows){pdf.setFont(undefined,"bold");pdf.text(r[0]+":",15,y);pdf.setFont(undefined,"normal");pdf.text(pdf.splitTextToSize(String(r[1]||"-"),105),85,y);y+=12}
+ addWatchLinksToPdf(pdf,Math.min(y+8,235));
  await addPdfBranding(pdf);
  return pdf;
 }
@@ -346,6 +360,7 @@ async function makeReminderPdf(a){
  const rows=[["Customer Name",a.customerName],["Customer Contact Number",a.customerPhone],["Channel Name",a.channel||"PALAAR TV"],["Advertisement Category",a.category],["Advertisement Name",a.name],["Start Date",dateFormat(a.startAt)],["End Date",dateFormat(a.endAt)]];
  let y=92;
  for(const r of rows){pdf.setFont(undefined,"bold");pdf.text(r[0]+":",15,y);pdf.setFont(undefined,"normal");pdf.text(pdf.splitTextToSize(String(r[1]||"-"),105),85,y);y+=12}
+ addWatchLinksToPdf(pdf,Math.min(y+8,235));
  await addPdfBranding(pdf);
  return pdf;
 }
