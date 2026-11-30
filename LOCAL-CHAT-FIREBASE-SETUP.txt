@@ -1,0 +1,24 @@
+LOCAL CHAT – FIREBASE SETUP (முக்கியம்)
+Project: palaar-tv-advt
+
+1) Firebase Console > Authentication > Sign-in method: Phone மற்றும் Email/Password enable செய்யவும்.
+2) Authentication > Settings > Authorized domains: mediasolutiontn-blip.github.io சேர்க்கப்பட்டிருக்க வேண்டும்.
+3) Firestore Database > Rules: firestore.rules கோப்பின் உள்ளடக்கத்தை paste செய்து Publish செய்யவும். இதை publish செய்யாமல் public chat இயங்காது.
+4) Admin கணக்கை Authentication > Users-ல் Email/Password முறையில் உருவாக்கவும்.
+5) அந்த Admin UID-ஐ Firestore-ல் chatAdmins என்ற collection-இல் document ID ஆக உருவாக்கவும். Document உதாரணம்: { "role": "admin", "active": true }. இதுவே Admin allowlist.
+6) Phone OTP பயன்பாட்டிற்கு Firebase-ல் SMS region policy, billing/quotas மற்றும் test phone numbers அமைப்புகளைச் சரிபார்க்கவும்.
+7) Firestore rules-ல் chatAdmins ஆவணங்களை client மூலம் உருவாக்க/மாற்ற முடியாது. Admin UID ஆவணத்தை Console-ல் மட்டும் bootstrap செய்யவும்.
+
+பக்கங்கள்:
+Public: local-chat.html
+Admin: local-chat-admin.html
+Public Directory-ல் LOCAL CHAT button இணைக்கப்பட்டுள்ளது.
+
+பாதுகாப்பு:
+- உறுப்பினர் OTP sign-in செய்த பின் status=pending.
+- Admin approve செய்தால் மட்டுமே Group/Private Chat.
+- phoneNumber chatMembers-ல் மட்டும்; public profile-ல் பெயர் மட்டும்.
+- Private chat-ஐ participants மட்டுமே படிக்க முடியும்.
+- Admin UID chatAdmins allowlist மூலம் உறுதிப்படுத்தப்படுகிறது.
+
+குறிப்பு: இந்த கோப்பு அமைப்பைச் சேமிக்கிறது; Firebase Console-ல் rules publish செய்தல் மற்றும் Auth provider/authorized domain enable செய்தல் அவசியம்.
