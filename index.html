@@ -366,7 +366,7 @@ header .logo img {
 }
 
 /* PALAAR TV TRAIN SCHEDULE TICKER - independent from weather */
-.train-ticker { border-bottom-color:#2563eb; }
+.train-ticker { border-bottom-color:#facc15; }
 .train-ticker .ticker-text { animation-duration: 140s; }
 .train-ticker .schedule-label {
     display:inline-block;
@@ -638,36 +638,36 @@ setInterval(loadWeather, 15 * 60 * 1000);
    These are scheduled times, not live running status. Verify with railway sources before travel. */
 (function () {
   const trains = [
-    ["00:53","00:55","12292","MGR Chennai Central–Yesvantpur Weekly SF Express","யஸ்வந்த்பூர்","Sun"],
-    ["02:48","02:50","12291","Yesvantpur–MGR Chennai Central Weekly SF Express","சென்னை","Sat"],
-    ["04:03","04:05","12602","Mangaluru Central–Chennai Mail","சென்னை","Daily"],
-    ["04:18","04:20","16022","Kaveri Express","சென்னை","Daily"],
-    ["04:50","04:51","66058","Katpadi–Arakkonam EMU Passenger","அரக்கோணம்","Daily"],
-    ["05:48","05:50","16087","Arakkonam–Salem MEMU Express","சேலம்","Mon-Fri"],
-    ["06:49","06:50","66034","Tiruvannamalai–Tambaram MEMU","தாம்பரம்","Daily"],
-    ["06:53","06:55","16090","Yelagiri Express","சென்னை","Daily"],
-    ["07:35","07:37","12675","Kovai Superfast Express","கோயம்புத்தூர்","Daily"],
-    ["08:07","08:08","66059","Arakkonam–Vellore EMU Passenger","வேலூர்","Daily"],
-    ["08:53","08:55","16086","Jolarpettai–Arakkonam MEMU Express","அரக்கோணம்","Daily"],
-    ["09:06","09:08","12639","Brindavan Superfast Express","பெங்களூரு","Daily"],
-    ["10:08","10:10","12608","Lalbagh Superfast Express","சென்னை","Daily"],
-    ["10:59","11:00","66062","Vellore–Arakkonam MEMU Passenger","அரக்கோணம்","Daily"],
-    ["12:25","12:27","16552","Chennai Express","சென்னை","Daily"],
-    ["13:48","13:50","22638","West Coast Express","சென்னை","Daily"],
-    ["14:48","14:50","22637","West Coast Express","மங்களூரு","Daily"],
-    ["15:08","15:10","16551","MGR Chennai Central–Ashokapuram Express","அசோகாபுரம்","Daily"],
-    ["15:35","15:36","66061","Arakkonam–Vellore MEMU Passenger","வேலூர்","Daily"],
-    ["17:03","17:05","12607","Lalbagh Superfast Express","பெங்களூரு","Daily"],
-    ["18:15","18:16","66060","Vellore–Arakkonam EMU Passenger","அரக்கோணம்","Daily"],
-    ["18:53","18:54","16085","Arakkonam–Jolarpettai MEMU Express","ஜோலார்பேட்டை","Daily"],
-    ["19:08","19:10","12640","Brindavan Superfast Express","சென்னை","Daily"],
-    ["19:38","19:40","16088","Salem–Arakkonam MEMU Express","அரக்கோணம்","Mon-Fri"],
-    ["19:53","19:55","16089","Yelagiri Express","ஜோலார்பேட்டை","Daily"],
-    ["20:29","20:30","66033","Chennai Beach–Tiruvannamalai MEMU","திருவண்ணாமலை","Daily"],
-    ["20:50","20:52","12676","Kovai Superfast Express","சென்னை","Daily"],
-    ["21:43","21:45","12601","MGR Chennai Central–Mangaluru Mail","மங்களூரு","Daily"],
-    ["21:51","21:52","66057","Arakkonam–Katpadi EMU Passenger","காட்பாடி","Daily"],
-    ["22:58","23:00","16021","Kaveri Express","அசோகாபுரம்","Daily"]
+    ["00:53","00:55","12292","MGR Chennai Central–Yesvantpur Weekly SF Express","யஸ்வந்த்பூர்","Sun","சென்னை"],
+    ["02:48","02:50","12291","Yesvantpur–MGR Chennai Central Weekly SF Express","சென்னை","Sat","யஸ்வந்த்பூர்"],
+    ["04:03","04:05","12602","Mangaluru Central–Chennai Mail","சென்னை","Daily","மங்களூரு"],
+    ["04:18","04:20","16022","Kaveri Express","சென்னை","Daily","அசோகாபுரம்"],
+    ["04:50","04:51","66058","Katpadi–Arakkonam EMU Passenger","அரக்கோணம்","Daily","காட்பாடி"],
+    ["05:48","05:50","16087","Arakkonam–Salem MEMU Express","சேலம்","Mon-Fri","அரக்கோணம்"],
+    ["06:49","06:50","66034","Tiruvannamalai–Tambaram MEMU","தாம்பரம்","Daily","திருவண்ணாமலை"],
+    ["06:53","06:55","16090","Yelagiri Express","சென்னை","Daily","ஜோலார்பேட்டை"],
+    ["07:35","07:37","12675","Kovai Superfast Express","கோயம்புத்தூர்","Daily","சென்னை"],
+    ["08:07","08:08","66059","Arakkonam–Vellore EMU Passenger","வேலூர்","Daily","அரக்கோணம்"],
+    ["08:53","08:55","16086","Jolarpettai–Arakkonam MEMU Express","அரக்கோணம்","Daily","ஜோலார்பேட்டை"],
+    ["09:06","09:08","12639","Brindavan Superfast Express","பெங்களூரு","Daily","சென்னை"],
+    ["10:08","10:10","12608","Lalbagh Superfast Express","சென்னை","Daily","பெங்களூரு"],
+    ["10:59","11:00","66062","Vellore–Arakkonam MEMU Passenger","அரக்கோணம்","Daily","வேலூர்"],
+    ["12:25","12:27","16552","Chennai Express","சென்னை","Daily","அசோகாபுரம்"],
+    ["13:48","13:50","22638","West Coast Express","சென்னை","Daily","மங்களூரு"],
+    ["14:48","14:50","22637","West Coast Express","மங்களூரு","Daily","சென்னை"],
+    ["15:08","15:10","16551","MGR Chennai Central–Ashokapuram Express","அசோகாபுரம்","Daily","சென்னை"],
+    ["15:35","15:36","66061","Arakkonam–Vellore MEMU Passenger","வேலூர்","Daily","அரக்கோணம்"],
+    ["17:03","17:05","12607","Lalbagh Superfast Express","பெங்களூரு","Daily","சென்னை"],
+    ["18:15","18:16","66060","Vellore–Arakkonam EMU Passenger","அரக்கோணம்","Daily","வேலூர்"],
+    ["18:53","18:54","16085","Arakkonam–Jolarpettai MEMU Express","ஜோலார்பேட்டை","Daily","அரக்கோணம்"],
+    ["19:08","19:10","12640","Brindavan Superfast Express","சென்னை","Daily","பெங்களூரு"],
+    ["19:38","19:40","16088","Salem–Arakkonam MEMU Express","அரக்கோணம்","Mon-Fri","சேலம்"],
+    ["19:53","19:55","16089","Yelagiri Express","ஜோலார்பேட்டை","Daily","சென்னை"],
+    ["20:29","20:30","66033","Chennai Beach–Tiruvannamalai MEMU","திருவண்ணாமலை","Daily","சென்னை கடற்கரை"],
+    ["20:50","20:52","12676","Kovai Superfast Express","சென்னை","Daily","கோயம்புத்தூர்"],
+    ["21:43","21:45","12601","MGR Chennai Central–Mangaluru Mail","மங்களூரு","Daily","சென்னை"],
+    ["21:51","21:52","66057","Arakkonam–Katpadi EMU Passenger","காட்பாடி","Daily","அரக்கோணம்"],
+    ["22:58","23:00","16021","Kaveri Express","அசோகாபுரம்","Daily","சென்னை"]
   ];
   const colors = ["#60a5fa","#4ade80","#fbbf24","#f472b6","#c084fc","#fb923c","#22d3ee"];
   const host = document.getElementById("train-ticker-text");
@@ -681,13 +681,13 @@ setInterval(loadWeather, 15 * 60 * 1000);
   function renderSchedule() {
     const day = new Date().getDay();
     const todays = trains.filter(t => runsToday(t[5], day));
-    host.innerHTML = '<span class="schedule-label">வாலாஜா சந்திப்பில் தினமும் வந்து போகும் டிரெயின்கள்</span>' +
+    host.innerHTML = '<span class="schedule-label">வாலாஜா சந்திப்பில் தினமும் வரும் இரயில்கள்</span>' +
       todays.map((t, i) => {
         const color = colors[i % colors.length];
         return '<span class="train-item">' +
-          '<span class="train-name" style="color:' + color + '">' + t[2] + ' ' + t[3] + '</span>' +
-          '<span class="train-route">→ ' + t[4] + '</span>' +
+          '<span class="train-route" style="color:' + color + '">எங்கிருந்து: ' + t[6] + '</span>' +
           '<span class="train-time">வருகை ' + t[0] + '</span>' +
+          '<span class="train-name" style="color:' + color + '">' + t[2] + ' ' + t[3] + '</span>' +
           '</span><span class="train-separator" aria-hidden="true"></span>';
       }).join('');
   }
