@@ -367,7 +367,7 @@ header .logo img {
 
 /* PALAAR TV TRAIN SCHEDULE TICKER - independent from weather */
 .train-ticker { border-bottom-color:#2563eb; }
-.train-ticker .ticker-text { animation-duration: 50s; }
+.train-ticker .ticker-text { animation-duration: 130s; }
 .train-ticker .train-item { display:inline-block; margin-right:34px; }
 .train-ticker .train-item .train-time { color:#ffffff; background:#334155; padding:3px 7px; border-radius:5px; margin-right:6px; }
 .train-ticker .train-item .train-name { font-weight:700; }
@@ -664,7 +664,7 @@ setInterval(loadWeather, 15 * 60 * 1000);
       }).join('<span style="color:#64748b;margin-right:24px">◆</span>');
   }
   renderSchedule();
-  window.setInterval(renderSchedule, 60000);
+  // Do not rebuild the ticker every minute: that restarts the CSS animation and causes visible pauses.
 })();
 </script>
 
