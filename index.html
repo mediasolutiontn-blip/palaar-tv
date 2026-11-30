@@ -686,11 +686,22 @@ setInterval(loadWeather, 15 * 60 * 1000);
     if (runDays === "Sat") return day === 6;
     return day >= 1 && day <= 5;
   }
+  let scheduleRefreshTimer;
   function renderSchedule() {
-    const day = new Date().getDay();
-    const todays = trains.filter(t => runsToday(t[5], day));
-    host.innerHTML = '<span class="schedule-label">வாலாஜா சந்திப்பில் தினமும் வரும் இரயில்கள்</span>' +
-      todays.map((t, i) => {
+    if (scheduleRefreshTimer) clearTimeout(scheduleRefreshTimer);
+    const now = new Date();
+    const day = now.getDay();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const todays = trains
+      .filter(t => runsToday(t[5], day))
+      .filter(t => {
+        const parts = t[0].split(":").map(Number);
+        return parts[0] * 60 + parts[1] > nowMinutes;
+      });
+
+    const heading = '<span class="schedule-label">வாலாஜா சந்திப்பில் இனி வரவிருக்கும் இரயில்கள்</span>';
+    if (todays.length) {
+      host.innerHTML = heading + todays.map((t, i) => {
         const color = colors[i % colors.length];
         return '<span class="train-item">' +
           '<span class="train-route">' + t[6] + '</span>' +
@@ -700,9 +711,25 @@ setInterval(loadWeather, 15 * 60 * 1000);
           '<span class="train-route">→ ' + t[4] + '</span>' +
           '</span><span class="train-separator" aria-hidden="true"></span>';
       }).join('');
+    } else {
+      host.innerHTML = heading + '<span class="train-route">இன்றைய ரயில் வருகைகள் முடிந்துவிட்டன</span>';
+    }
+
+    // Refresh only when the next listed train has passed, so the ticker animation is not restarted every minute.
+    const nextTrain = todays[0];
+    let nextUpdate;
+    if (nextTrain) {
+      const [hours, minutes] = nextTrain[0].split(":").map(Number);
+      nextUpdate = new Date(now);
+      nextUpdate.setHours(hours, minutes, 1, 0);
+    } else {
+      nextUpdate = new Date(now);
+      nextUpdate.setDate(nextUpdate.getDate() + 1);
+      nextUpdate.setHours(0, 0, 1, 0);
+    }
+    scheduleRefreshTimer = setTimeout(renderSchedule, Math.max(1000, nextUpdate.getTime() - now.getTime()));
   }
   renderSchedule();
-  // Do not rebuild the ticker every minute: that restarts the CSS animation and causes visible pauses.
 })();
 </script>
 
