@@ -367,12 +367,39 @@ header .logo img {
 
 /* PALAAR TV TRAIN SCHEDULE TICKER - independent from weather */
 .train-ticker { border-bottom-color:#2563eb; }
-.train-ticker .ticker-text { animation-duration: 130s; }
-.train-ticker .train-item { display:inline-block; margin-right:34px; }
-.train-ticker .train-item .train-time { color:#ffffff; background:#334155; padding:3px 7px; border-radius:5px; margin-right:6px; }
-.train-ticker .train-item .train-name { font-weight:700; }
+.train-ticker .ticker-text { animation-duration: 140s; }
+.train-ticker .schedule-label {
+    display:inline-block;
+    color:#ffffff;
+    background:#dc2626;
+    padding:5px 12px;
+    border-radius:5px;
+    margin-right:22px;
+    font-weight:800;
+}
+.train-ticker .train-item {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-right:30px;
+    white-space:nowrap;
+}
+.train-ticker .train-item .train-name { font-weight:800; }
+.train-ticker .train-item .train-time {
+    color:#ffffff;
+    font-weight:600;
+    background:#334155;
+    padding:3px 7px;
+    border-radius:5px;
+}
 .train-ticker .train-item .train-route { color:#cbd5e1; font-weight:500; }
-.train-ticker .schedule-label { color:#fbbf24; margin-right:18px; }
+.train-ticker .train-separator {
+    display:inline-block;
+    height:25px;
+    border-left:3px solid #ef4444;
+    margin:0 26px 0 2px;
+    vertical-align:middle;
+}
 
 </style>
 </head>
@@ -654,14 +681,15 @@ setInterval(loadWeather, 15 * 60 * 1000);
   function renderSchedule() {
     const day = new Date().getDay();
     const todays = trains.filter(t => runsToday(t[5], day));
-    host.innerHTML = '<span class="schedule-label">🚆 வாலாஜா ரோடு (WJR) – திட்டமிட்ட வருகை / புறப்பாடு</span>' +
+    host.innerHTML = '<span class="schedule-label">வாலாஜா சந்திப்பில் தினமும் வந்து போகும் டிரெயின்கள்</span>' +
       todays.map((t, i) => {
         const color = colors[i % colors.length];
-        return '<span class="train-item" style="color:' + color + '">' +
-          '<span class="train-time">வருகை ' + t[0] + ' | புறப்பாடு ' + t[1] + '</span> ' +
-          '<span class="train-name">' + t[2] + ' ' + t[3] + '</span> ' +
-          '<span class="train-route">→ ' + t[4] + ' (' + t[5] + ')</span></span>';
-      }).join('<span style="color:#64748b;margin-right:24px">◆</span>');
+        return '<span class="train-item">' +
+          '<span class="train-name" style="color:' + color + '">' + t[2] + ' ' + t[3] + '</span>' +
+          '<span class="train-route">→ ' + t[4] + '</span>' +
+          '<span class="train-time">வருகை ' + t[0] + ' | புறப்பாடு ' + t[1] + '</span>' +
+          '</span><span class="train-separator" aria-hidden="true"></span>';
+      }).join('');
   }
   renderSchedule();
   // Do not rebuild the ticker every minute: that restarts the CSS animation and causes visible pauses.
