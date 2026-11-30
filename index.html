@@ -685,7 +685,7 @@ setInterval(loadWeather, 15 * 60 * 1000);
       todays.map((t, i) => {
         const color = colors[i % colors.length];
         return '<span class="train-item">' +
-          '<span class="train-route" style="color:' + color + '">எங்கிருந்து: ' + t[6] + '</span>' +
+          '<span class="train-route" aria-label="ரயில்">🚆</span>' +
           '<span class="train-time">வருகை ' + t[0] + '</span>' +
           '<span class="train-name" style="color:' + color + '">' + t[2] + ' ' + t[3] + '</span>' +
           '</span><span class="train-separator" aria-hidden="true"></span>';
