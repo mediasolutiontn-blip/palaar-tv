@@ -384,7 +384,13 @@ header .logo img {
     margin-right:30px;
     white-space:nowrap;
 }
-.train-ticker .train-item .train-name { font-weight:800; }
+.train-ticker .train-item .train-name {
+    display:inline-block;
+    font-weight:800;
+    padding:4px 9px;
+    border-radius:5px;
+    border:1px solid rgba(255,255,255,.18);
+}
 .train-ticker .train-item .train-time {
     color:#ffffff;
     font-weight:600;
@@ -670,6 +676,7 @@ setInterval(loadWeather, 15 * 60 * 1000);
     ["22:58","23:00","16021","Kaveri Express","அசோகாபுரம்","Daily","சென்னை"]
   ];
   const colors = ["#60a5fa","#4ade80","#fbbf24","#f472b6","#c084fc","#fb923c","#22d3ee"];
+  const boxColors = ["#172554","#14532d","#713f12","#831843","#581c87","#7c2d12","#164e63"];
   const host = document.getElementById("train-ticker-text");
   if (!host) return;
   function runsToday(runDays, day) {
@@ -687,7 +694,7 @@ setInterval(loadWeather, 15 * 60 * 1000);
         return '<span class="train-item">' +
           '<span class="train-route" aria-label="ரயில்">🚆</span>' +
           '<span class="train-time">வருகை ' + t[0] + '</span>' +
-          '<span class="train-name" style="color:' + color + '">' + t[2] + ' ' + t[3] + '</span>' +
+          '<span class="train-name" style="color:' + color + ';background:' + boxColors[i % boxColors.length] + '">' + t[2] + ' ' + t[3] + '</span>' +
           '<span class="train-route">→ ' + t[4] + '</span>' +
           '</span><span class="train-separator" aria-hidden="true"></span>';
       }).join('');
