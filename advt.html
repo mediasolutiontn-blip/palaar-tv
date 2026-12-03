@@ -343,7 +343,7 @@ async function makeInvoicePdf(a){
  if(!window.jspdf)throw new Error("PDF Library ஏற்றப்படவில்லை.");
  const{jsPDF}=window.jspdf,pdf=new jsPDF();
  pdf.setFillColor(17,24,39);pdf.rect(0,0,210,38,"F");
- try{const logoFile=(a.channel||"PALAAR TV")==="NILA TV"?"nila-tv-logo.png":"palaartv-logo.png";const logo=await loadImage(logoFile);pdf.addImage(logo,"PNG",12,6,30,25)}catch(e){}
+ try{const logoFile=(a.channel||"PALAAR TV")==="NILA TV"?"nila-tv-logo.png":"palaartv-logo.png";const logo=await loadImage(logoFile);pdf.addImage(logo,"PNG",12,7,27,22.5)}catch(e){}
  pdf.setTextColor(255,201,64);pdf.setFontSize(22);pdf.text(a.channel||"PALAAR TV",50,18);
  pdf.setTextColor(255,255,255);pdf.setFontSize(10);pdf.text("ADVERTISEMENT INVOICE",50,27);
  pdf.setTextColor(20,20,20);pdf.setFontSize(15);pdf.text("ADVERTISEMENT INVOICE",14,54);
