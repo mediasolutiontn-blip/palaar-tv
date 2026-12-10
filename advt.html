@@ -267,7 +267,9 @@ function selectChannel(channel,btn){selectedChannel=channel;$("adminHeading").te
 function channelAds(){return ads.filter(a=>(a.channel||"PALAAR TV")===selectedChannel)}
 function selectCategory(cat,btn){selectedCategory=cat;document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function getContacts(){return{admin:$("adminPhone").value.trim(),md:$("mdPhone").value.trim()}}
-function invoiceMessage(a){return`PALAAR TV - ADVERTISEMENT INVOICE
+function invoiceMessage(a){const visualDetails=a.category==="VISUAL AD"?`
+Selected Visual Slots: ${(a.visualSlots||[]).join(", ")||"Not assigned"}
+Slot Timings: ${(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned"}`:"";return`PALAAR TV - ADVERTISEMENT INVOICE
 Invoice Number: ${a.invoiceNumber}
 Customer Name: ${a.customerName}
 Customer Contact Number: ${a.customerPhone}
@@ -275,9 +277,7 @@ Channel Name: ${a.channel||"PALAAR TV"}
 Advertisement Category: ${a.category}
 Advertisement Name: ${a.name}
 Start Date: ${dateFormat(a.startAt)}
-End Date: ${dateFormat(a.endAt)}
-Selected Visual Slots: ${a.category==="VISUAL AD"?(a.visualSlots||[]).join(", ")||"Not assigned":"Not applicable"}
-Slot Timings: ${a.category==="VISUAL AD"?(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned":"Not applicable"}`}
+End Date: ${dateFormat(a.endAt)}${visualDetails}`}
 function reminderMessage(a){
  const s=getStats(a);
  const days=s.status==="EXPIRED"?0:s.remaining;
