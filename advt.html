@@ -267,9 +267,20 @@ function selectChannel(channel,btn){selectedChannel=channel;$("adminHeading").te
 function channelAds(){return ads.filter(a=>(a.channel||"PALAAR TV")===selectedChannel)}
 function selectCategory(cat,btn){selectedCategory=cat;document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function getContacts(){return{admin:$("adminPhone").value.trim(),md:$("mdPhone").value.trim()}}
-function invoiceMessage(a){const visualDetails=a.category==="VISUAL AD"?`
+function invoiceMessage(a,type="customer"){
+ const c=getContacts();
+ const visualDetails=a.category==="VISUAL AD"?`
 Selected Visual Slots: ${(a.visualSlots||[]).join(", ")||"Not assigned"}
-Slot Timings: ${(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned"}`:"";return`PALAAR TV - ADVERTISEMENT INVOICE
+Slot Timings: ${(a.visualSlots||[]).map(s=>s+": "+visualSlotTimings[s]).join("; ")||"Not assigned"}`:"";
+ const contactDetails=type==="customer"?`
+For advertisement renewal or further details, please contact MD:
+📞 MD Contact: ${c.md||"Not available"}`:type==="md"?`
+Please contact the customer regarding this advertisement:
+📞 Customer Contact: ${a.customerPhone||"Not available"}`: `
+Please coordinate with MD and Customer:
+📞 MD Contact: ${c.md||"Not available"}
+📞 Customer Contact: ${a.customerPhone||"Not available"}`;
+ return`PALAAR TV - ADVERTISEMENT INVOICE
 Invoice Number: ${a.invoiceNumber}
 Customer Name: ${a.customerName}
 Customer Contact Number: ${a.customerPhone}
@@ -277,20 +288,33 @@ Channel Name: ${a.channel||"PALAAR TV"}
 Advertisement Category: ${a.category}
 Advertisement Name: ${a.name}
 Start Date: ${dateFormat(a.startAt)}
-End Date: ${dateFormat(a.endAt)}${visualDetails}`}
-function reminderMessage(a){
- const s=getStats(a);
- const days=s.status==="EXPIRED"?0:s.remaining;
- return`🔔 THIS IS REMINDER ⏰
+End Date: ${dateFormat(a.endAt)}${visualDetails}
+${contactDetails}
+
+பாலார் தொலைக்காட்சி`;
+}
+function reminderMessage(a,type="customer"){
+ const stats=getStats(a);
+ const days=stats.status==="EXPIRED"?0:stats.remaining;
+ const contactDetails=type==="customer"?`
+To renew your advertisement or continue advertising, please contact our MD:
+📞 MD Contact: ${getContacts().md||"Not available"}`:type==="md"?`
+Please contact the customer for advertisement renewal:
+📞 Customer Contact: ${a.customerPhone||"Not available"}`: `
+Please coordinate with both MD and Customer for advertisement renewal:
+📞 MD Contact: ${getContacts().md||"Not available"}
+📞 Customer Contact: ${a.customerPhone||"Not available"}`;
+ return`🔔 ADVERTISEMENT REMINDER
 Dear ${a.customerName},
-Thank You For Your Cooperation
 Advertisement: ${a.name}
 Channel: ${a.channel||"PALAAR TV"}
 Advertisement Category: ${a.category}
 Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}
 Advertisement ends in ${days} day${days===1?"":"s"}.
- விபரங்களுக்கு  📞 900 360 430 1-ஐ தொடர்பு கொள்ளவும்👍.`;
+${contactDetails}
+
+பாலார் தொலைக்காட்சி`;
 }
 function waLink(phone,msg){
  const n=String(phone||"").replace(/\D/g,"");
@@ -303,11 +327,11 @@ function recipientPhone(type,a){
 }
 function sendWhatsApp(id,type){
  const a=ads.find(x=>x.id===id);if(!a)return;
- waLink(recipientPhone(type,a),invoiceMessage(a));
+ waLink(recipientPhone(type,a),invoiceMessage(a,type));
 }
 function sendReminderWhatsApp(id,type){
  const a=ads.find(x=>x.id===id);if(!a)return;
- waLink(recipientPhone(type,a),reminderMessage(a));
+ waLink(recipientPhone(type,a),reminderMessage(a,type));
 }
 function loadImage(src){
  return new Promise((resolve,reject)=>{
@@ -372,7 +396,7 @@ async function downloadReminder(id){
 async function sendPdfWhatsApp(id,type,kind){
  const a=ads.find(x=>x.id===id);if(!a)return;
  const phone=recipientPhone(type,a);
- const msg=kind==="reminder"?reminderMessage(a):invoiceMessage(a);
+ const msg=kind==="reminder"?reminderMessage(a,type):invoiceMessage(a,type);
  // WhatsApp's wa.me link cannot attach a local PDF automatically.
  // Download the PDF first, then open the selected WhatsApp chat with its message.
  const waWindow=window.open("about:blank","_blank");
