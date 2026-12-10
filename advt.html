@@ -303,7 +303,7 @@ Please contact the customer for advertisement renewal:
 Please coordinate with both MD and Customer for advertisement renewal:
 📞 MD Contact: ${getContacts().md||"Not available"}
 📞 Customer Contact: ${a.customerPhone||"Not available"}`;
- const daysLine=type==="customer"?"":`
+ const daysLine=`
 Advertisement ends in ${days} day${days===1?"":"s"}.`;
  const greetingLine=type==="md"?"":type==="admin"?"Dear Management,\n":`Dear ${a.customerName},\n`;
  return`🔔 ADVERTISEMENT REMINDER
