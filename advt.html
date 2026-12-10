@@ -297,21 +297,21 @@ function reminderMessage(a,type="customer"){
  const stats=getStats(a);
  const days=stats.status==="EXPIRED"?0:stats.remaining;
  const contactDetails=type==="customer"?`
-To renew your advertisement or continue advertising, please contact our MD:
-📞 MD Contact: ${getContacts().md||"Not available"}`:type==="md"?`
+📞 CONTACT / CALL NUMBER: ${getContacts().md||"Not available"}`:type==="md"?`
 Please contact the customer for advertisement renewal:
 📞 Customer Contact: ${a.customerPhone||"Not available"}`: `
 Please coordinate with both MD and Customer for advertisement renewal:
 📞 MD Contact: ${getContacts().md||"Not available"}
 📞 Customer Contact: ${a.customerPhone||"Not available"}`;
+ const daysLine=type==="customer"?"":`
+Advertisement ends in ${days} day${days===1?"":"s"}.`;
  return`🔔 ADVERTISEMENT REMINDER
 Dear ${a.customerName},
 Advertisement: ${a.name}
 Channel: ${a.channel||"PALAAR TV"}
 Advertisement Category: ${a.category}
 Start Date: ${dateFormat(a.startAt)}
-End Date: ${dateFormat(a.endAt)}
-Advertisement ends in ${days} day${days===1?"":"s"}.
+End Date: ${dateFormat(a.endAt)}${daysLine}
 ${contactDetails}
 
 பாலார் தொலைக்காட்சி`;
