@@ -393,24 +393,6 @@ async function downloadReminder(id){
  try{const pdf=await makeReminderPdf(a);pdf.save("REMINDER-"+a.invoiceNumber+".pdf")}
  catch(e){alert("Reminder PDF உருவாக்க முடியவில்லை: "+e.message)}
 }
-async function sendPdfWhatsApp(id,type,kind){
- const a=ads.find(x=>x.id===id);if(!a)return;
- const phone=recipientPhone(type,a);
- const msg=kind==="reminder"?reminderMessage(a,type):invoiceMessage(a,type);
- // WhatsApp's wa.me link cannot attach a local PDF automatically.
- // Download the PDF first, then open the selected WhatsApp chat with its message.
- const waWindow=window.open("about:blank","_blank");
- try{
-  const pdf=kind==="reminder"?await makeReminderPdf(a):await makeInvoicePdf(a);
-  const filename=(kind==="reminder"?"REMINDER-":"")+a.invoiceNumber+".pdf";
-  pdf.save(filename);
-  const n=String(phone||"").replace(/\D/g,"");
-  if(n.length<10){if(waWindow)waWindow.close();alert("சரியான WhatsApp எண்ணை உள்ளிடவும்.");return}
-  const url="https://wa.me/"+n+"?text="+encodeURIComponent(msg);
-  if(waWindow)waWindow.location.href=url;else window.open(url,"_blank");
-  alert("PDF Download செய்யப்பட்டுள்ளது. WhatsApp திறந்ததும் அந்த PDF-ஐ Attach செய்து Send செய்யவும்.");
- }catch(e){if(waWindow)waWindow.close();alert("PDF உருவாக்க முடியவில்லை: "+e.message)}
-}
 function render(){
  const current=channelAds(),active=current.filter(a=>getStats(a).status==="RUNNING").length,expired=current.filter(a=>getStats(a).status==="EXPIRED").length;
  $("totalCount").textContent=current.length;$("activeCount").textContent=active;$("expiredCount").textContent=expired;
@@ -425,14 +407,12 @@ function render(){
  <div class="ad-actions">
   <button class="pdf" onclick="downloadInvoice('${a.id}')">Download INVOICE PDF</button>
   <button class="pdf" onclick="downloadReminder('${a.id}')">Download REMINDER PDF</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','customer','invoice')">Invoice → Customer</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','md','invoice')">Invoice → MD</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','admin','invoice')">Invoice → Admin</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','customer','reminder')">Reminder → Customer</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','md','reminder')">Reminder → MD</button>
-  <button class="whatsapp" onclick="sendPdfWhatsApp('${a.id}','admin','reminder')">Reminder → Admin</button>
   <button class="whatsapp" onclick="sendWhatsApp('${a.id}','customer')">Invoice Text → Customer</button>
+  <button class="whatsapp" onclick="sendWhatsApp('${a.id}','md')">Invoice Text → MD</button>
+  <button class="whatsapp" onclick="sendWhatsApp('${a.id}','admin')">Invoice Text → Admin</button>
   <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','customer')">Reminder Text → Customer</button>
+  <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','md')">Reminder Text → MD</button>
+  <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','admin')">Reminder Text → Admin</button>
   <button onclick="editAd('${a.id}')">Edit</button><button class="danger" onclick="deleteAd('${a.id}')">Delete</button>
 </div></article>`
  }).join("")
