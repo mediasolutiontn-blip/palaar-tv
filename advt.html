@@ -320,13 +320,25 @@ ${contactDetails}
 பாலார் தொலைக்காட்சி`;
 }
 function adCompletedMessage(a,type="customer"){
- const greetingLine=type==="customer"?`Dear ${a.customerName},\\n`:type==="admin"?"Dear Admin,\\n":"Dear MD,\\n";
+ const greetingLine=type==="customer"?\`Dear \${a.customerName},\n\`:type==="admin"?"Dear Admin,\n":"Dear MD,\n";
  const recipientNote=type==="customer"
-  ? `Thank you for choosing ${a.channel||"PALAAR TV"}. For renewal or further details, please contact MD:\\n📞 MD Contact: ${getContacts().md||"Not available"}`
+  ? \`Thank you for choosing \${a.channel||"PALAAR TV"}. For renewal or further details, please contact MD:\n📞 MD Contact: \${getContacts().md||"Not available"}\`
   : type==="md"
-   ? `The customer may be contacted for renewal or any further advertisement requirements:\\n📞 Customer Contact: ${a.customerPhone||"Not available"}`
-   : `Please coordinate with MD and Customer for any renewal or follow-up:\\n📞 MD Contact: ${getContacts().md||"Not available"}\\n📞 Customer Contact: ${a.customerPhone||"Not available"}`;
- return `✅ ADVERTISEMENT COMPLETED\\n${greetingLine}The advertisement listed below has been completed and stopped after its scheduled period.\\n\\nAdvertisement: ${a.name}\\nChannel: ${a.channel||"PALAAR TV"}\\nAdvertisement Category: ${a.category}\\nCustomer Name: ${a.customerName}\\nStart Date: ${dateFormat(a.startAt)}\\nEnd Date: ${dateFormat(a.endAt)}\\n\\n${recipientNote}\\n\\nபாலார் தொலைக்காட்சி`;
+   ? \`The customer may be contacted for renewal or any further advertisement requirements:\n📞 Customer Contact: \${a.customerPhone||"Not available"}\`
+   : \`Please coordinate with MD and Customer for any renewal or follow-up:\n📞 MD Contact: \${getContacts().md||"Not available"}\n📞 Customer Contact: \${a.customerPhone||"Not available"}\`;
+ return \`✅ ADVERTISEMENT COMPLETED
+\${greetingLine}The advertisement listed below has been completed and stopped after its scheduled period.
+
+Advertisement: \${a.name}
+Channel: \${a.channel||"PALAAR TV"}
+Advertisement Category: \${a.category}
+Customer Name: \${a.customerName}
+Start Date: \${dateFormat(a.startAt)}
+End Date: \${dateFormat(a.endAt)}
+
+\${recipientNote}
+
+பாலார் தொலைக்காட்சி\`;
 }
 function sendAdCompletedWhatsApp(id,type){
  const a=ads.find(x=>x.id===id);if(!a)return;
