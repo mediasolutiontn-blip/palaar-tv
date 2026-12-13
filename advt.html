@@ -319,6 +319,19 @@ ${contactDetails}
 
 பாலார் தொலைக்காட்சி`;
 }
+function adCompletedMessage(a,type="customer"){
+ const greetingLine=type==="customer"?`Dear ${a.customerName},\\n`:type==="admin"?"Dear Admin,\\n":"Dear MD,\\n";
+ const recipientNote=type==="customer"
+  ? `Thank you for choosing ${a.channel||"PALAAR TV"}. For renewal or further details, please contact MD:\\n📞 MD Contact: ${getContacts().md||"Not available"}`
+  : type==="md"
+   ? `The customer may be contacted for renewal or any further advertisement requirements:\\n📞 Customer Contact: ${a.customerPhone||"Not available"}`
+   : `Please coordinate with MD and Customer for any renewal or follow-up:\\n📞 MD Contact: ${getContacts().md||"Not available"}\\n📞 Customer Contact: ${a.customerPhone||"Not available"}`;
+ return `✅ ADVERTISEMENT COMPLETED\\n${greetingLine}The advertisement listed below has been completed and stopped after its scheduled period.\\n\\nAdvertisement: ${a.name}\\nChannel: ${a.channel||"PALAAR TV"}\\nAdvertisement Category: ${a.category}\\nCustomer Name: ${a.customerName}\\nStart Date: ${dateFormat(a.startAt)}\\nEnd Date: ${dateFormat(a.endAt)}\\n\\n${recipientNote}\\n\\nபாலார் தொலைக்காட்சி`;
+}
+function sendAdCompletedWhatsApp(id,type){
+ const a=ads.find(x=>x.id===id);if(!a)return;
+ waLink(recipientPhone(type,a),adCompletedMessage(a,type));
+}
 function waLink(phone,msg){
  const n=String(phone||"").replace(/\D/g,"");
  if(n.length<10){alert("சரியான WhatsApp எண்ணை உள்ளிடவும்.");return}
@@ -416,6 +429,9 @@ function render(){
   <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','customer')">Reminder Text → Customer</button>
   <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','md')">Reminder Text → MD</button>
   <button class="whatsapp" onclick="sendReminderWhatsApp('${a.id}','admin')">Reminder Text → Admin</button>
+  <button class="whatsapp" onclick="sendAdCompletedWhatsApp('${a.id}','customer')">AD COMPLETED → Customer</button>
+  <button class="whatsapp" onclick="sendAdCompletedWhatsApp('${a.id}','md')">AD COMPLETED → MD</button>
+  <button class="whatsapp" onclick="sendAdCompletedWhatsApp('${a.id}','admin')">AD COMPLETED → Admin</button>
   <button onclick="editAd('${a.id}')">Edit</button><button class="danger" onclick="deleteAd('${a.id}')">Delete</button>
 </div></article>`
  }).join("")
