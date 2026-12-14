@@ -320,25 +320,27 @@ ${contactDetails}
 பாலார் தொலைக்காட்சி`;
 }
 function adCompletedMessage(a,type="customer"){
- const greetingLine=type==="customer"?`Dear ${a.customerName},\n`:type==="admin"?"Dear Admin,\n":"Dear MD,\n";
+ const categoryNames={"VISUAL AD":"VIDEO ADS","SCROLLING AD":"SCROLLING ADS","FLASH NEWS AD":"FLASH NEWS ADS","S-LOGO AD":"S-LOGO ADS","SPECIAL PROGRAM AD":"SPECIAL PROGRAM ADS"};
+ const categoryName=categoryNames[a.category]||a.category;
+ const greetingLine=type==="customer"?`அன்புள்ள ${a.customerName} அவர்களுக்கு,\n`:type==="admin"?"அன்புள்ள நிர்வாகி அவர்களுக்கு,\n":"அன்புள்ள MD அவர்களுக்கு,\n";
  const recipientNote=type==="customer"
-  ? `Thank you for choosing ${a.channel||"PALAAR TV"}. For renewal or further details, please contact MD:\n📞 MD Contact: ${getContacts().md||"Not available"}`
+  ? `உங்கள் விளம்பரத்தை எங்களிடம் வழங்கியதற்கு நன்றி. மீண்டும் விளம்பரம் ஒளிபரப்ப அல்லது விவரங்களுக்கு MD-ஐ தொடர்பு கொள்ளவும்:\n📞 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}`
   : type==="md"
-   ? `The customer may be contacted for renewal or any further advertisement requirements:\n📞 Customer Contact: ${a.customerPhone||"Not available"}`
-   : `Please coordinate with MD and Customer for any renewal or follow-up:\n📞 MD Contact: ${getContacts().md||"Not available"}\n📞 Customer Contact: ${a.customerPhone||"Not available"}`;
- return `✅ ADVERTISEMENT COMPLETED
-${greetingLine}The advertisement listed below has been completed and stopped after its scheduled period.
+   ? `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது புதிய விளம்பரம் தொடர்பாக வாடிக்கையாளரைத் தொடர்பு கொள்ளவும்:\n📞 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`
+   : `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது தொடர்ந்து நடவடிக்கை எடுப்பது தொடர்பாக MD மற்றும் வாடிக்கையாளருடன் தொடர்பு கொள்ளவும்:\n📞 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}\n📞 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`;
+ return `✅ விளம்பரம் நிறைவு பெற்றது
+${greetingLine}கீழே உள்ள விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைந்துவிட்டது. விளம்பரம் நிறுத்தப்பட்டுள்ளது.
 
-Advertisement: ${a.name}
-Channel: ${a.channel||"PALAAR TV"}
-Advertisement Category: ${a.category}
-Customer Name: ${a.customerName}
-Start Date: ${dateFormat(a.startAt)}
-End Date: ${dateFormat(a.endAt)}
+விளம்பரப் பெயர்: ${a.name}
+தொலைக்காட்சி: ${a.channel||"PALAAR TV"}
+விளம்பர வகை: ${categoryName}
+வாடிக்கையாளர் பெயர்: ${a.customerName}
+தொடங்கிய நாள்: ${dateFormat(a.startAt)}
+முடிவடைந்த நாள்: ${dateFormat(a.endAt)}
 
 ${recipientNote}
 
-பாலார் தொலைக்காட்சி`;
+பாலாறு தொலைக்காட்சி`;
 }
 function sendAdCompletedWhatsApp(id,type){
  const a=ads.find(x=>x.id===id);if(!a)return;
