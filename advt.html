@@ -450,8 +450,8 @@ function render(){
   const sa=getStats(a),sb=getStats(b);
   const statusOrder=rank[sa.status]-rank[sb.status];
   if(statusOrder!==0)return statusOrder;
-  const durationA=Number(a.durationValue)||sa.total;
-  const durationB=Number(b.durationValue)||sb.total;
+  const durationA=sa.total;
+  const durationB=sb.total;
   if(sa.status!=="EXPIRED"&&durationA!==durationB)return durationB-durationA;
   if(sa.status==="RUNNING"&&sa.remaining!==sb.remaining)return sb.remaining-sa.remaining;
   return parseDate(b.endAt)-parseDate(a.endAt);
