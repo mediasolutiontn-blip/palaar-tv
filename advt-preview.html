@@ -153,12 +153,15 @@ function render(){
  $("adList").innerHTML=visible.map(a=>{
   const s=getStats(a);
   const statusClass=s.status==="RUNNING"?"running":s.status==="EXPIRED"?"expired":"upcoming";
+  const slotInfo=a.category==="VISUAL AD"&&Array.isArray(a.visualSlots)&&a.visualSlots.length
+   ? `<br><b>Slots:</b> ${a.visualSlots.map(x=>esc(String(x).replace(/^SLOT\\s*/i,""))).join(", ")}`
+   : "";
   return `<article class="ad-card">
    <div class="ad-top">
     <h3>${esc(a.name||"விளம்பரம்")}</h3>
     <span class="badge ${statusClass}">${s.status}</span>
    </div>
-   <div class="meta"><b>Category:</b> ${esc(a.category)}<br>
+   <div class="meta"><b>Category:</b> ${esc(a.category)}${slotInfo}<br>
    <b>Duration:</b> ${esc(durationLabel(a))}<br>
    <b>Start Date:</b> ${dateFormat(a.startAt)}<br>
    <b>End Date:</b> ${dateFormat(a.endAt)}<br>
