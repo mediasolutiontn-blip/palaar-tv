@@ -101,10 +101,11 @@ function dayDiff(a,b){
 }
 function getStats(a){
  const t=todayDate(),st=parseDate(a.startAt),en=parseDate(a.endAt);
+ const total=dayDiff(st,en)+1;
  let status="RUNNING";
  if(t<st)status="UPCOMING";
  else if(t>en)status="EXPIRED";
- return{remaining:Math.max(0,dayDiff(t,en)),status};
+ return{total,remaining:Math.max(0,dayDiff(t,en)),status};
 }
 function durationLabel(a){
  if(a.durationUnit && a.durationValue) return `${a.durationUnit} + ${a.durationValue}`;
@@ -135,7 +136,15 @@ function render(){
   return `<button type="button" class="category ${selectedCategory===c?"active":""}" data-category="${esc(c)}"><b>${esc(c)}</b><strong>${n}</strong><span>Running Ads</span></button>`;
  }).join("");
 
- const visible=channelAds.filter(a=>selectedCategory==="ALL"||a.category===selectedCategory).slice().sort((a,b)=>parseDate(a.startAt)-parseDate(b.startAt));
+ const visible=channelAds.filter(a=>selectedCategory==="ALL"||a.category===selectedCategory).slice().sort((a,b)=>{
+  const rank={RUNNING:0,UPCOMING:1,EXPIRED:2};
+  const sa=getStats(a),sb=getStats(b);
+  const statusOrder=rank[sa.status]-rank[sb.status];
+  if(statusOrder!==0)return statusOrder;
+  if(sa.status!=="EXPIRED"&&sa.total!==sb.total)return sb.total-sa.total;
+  if(sa.status==="RUNNING"&&sa.remaining!==sb.remaining)return sb.remaining-sa.remaining;
+  return parseDate(b.endAt)-parseDate(a.endAt);
+ });
  if(!visible.length){
   $("adList").innerHTML='<div class="empty">இந்த சேனலில் தற்போது விளம்பரங்கள் இல்லை.</div>';
   return;
