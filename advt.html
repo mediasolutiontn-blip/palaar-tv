@@ -286,6 +286,7 @@ function selectChannel(channel,btn){selectedChannel=channel;$("adminHeading").te
 function channelAds(){return ads.filter(a=>(a.channel||"PALAAR TV")===selectedChannel)}
 function selectCategory(cat,btn){selectedCategory=cat;document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function getContacts(){return{admin:$("adminPhone").value.trim(),md:$("mdPhone").value.trim()}}
+function boldWhatsAppMessage(message){return "*"+String(message).replace(/\*/g,"")+"*"}
 function invoiceMessage(a,type="customer"){
  const c=getContacts();
  const visualDetails=visualSlotWhatsAppDetails(a);
@@ -297,7 +298,7 @@ Please contact the customer regarding this advertisement:
 Please coordinate with MD and Customer:
 📞 MD Contact: ${c.md||"Not available"}
 📞 Customer Contact: ${a.customerPhone||"Not available"}`;
- return`PALAAR TV - ADVERTISEMENT INVOICE
+ return boldWhatsAppMessage(`PALAAR TV - ADVERTISEMENT INVOICE
 Invoice Number: ${a.invoiceNumber}
 Customer Name: ${a.customerName}
 Customer Contact Number: ${a.customerPhone}
@@ -308,7 +309,7 @@ Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}${visualDetails}
 ${contactDetails}
 
-பாலார் தொலைக்காட்சி`;
+பாலார் தொலைக்காட்சி`);
 }
 function reminderMessage(a,type="customer"){
  const stats=getStats(a);
@@ -323,7 +324,7 @@ Please coordinate with both MD and Customer for advertisement renewal:
  const visualDetails=visualSlotWhatsAppDetails(a);
  const daysLine=`Advertisement ends in ${days} day${days===1?"":"s"}.`;
  const greetingLine=type==="md"?"":type==="admin"?"Dear Management,\n":`Dear ${a.customerName},\n`;
- return`🔔 ADVERTISEMENT REMINDER
+ return boldWhatsAppMessage(`🔔 ADVERTISEMENT REMINDER
 ${greetingLine}Advertisement: ${a.name}
 Channel: ${a.channel||"PALAAR TV"}
 Advertisement Category: ${a.category}
@@ -331,7 +332,7 @@ Start Date: ${dateFormat(a.startAt)}
 End Date: ${dateFormat(a.endAt)}${daysLine}${visualDetails}
 ${contactDetails}
 
-பாலார் தொலைக்காட்சி`;
+பாலார் தொலைக்காட்சி`);
 }
 function adCompletedMessage(a,type="customer"){
  const categoryNames={"VISUAL AD":"VIDEO ADS","SCROLLING AD":"SCROLLING ADS","FLASH NEWS AD":"FLASH NEWS ADS","S-LOGO AD":"S-LOGO ADS","SPECIAL PROGRAM AD":"SPECIAL PROGRAM ADS"};
@@ -343,7 +344,7 @@ function adCompletedMessage(a,type="customer"){
   : type==="md"
    ? `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது புதிய விளம்பரம் தொடர்பாக வாடிக்கையாளரைத் தொடர்பு கொள்ளவும்:\n📱 *வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}*`
    : `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது தொடர்ந்து நடவடிக்கை எடுப்பது தொடர்பாக MD மற்றும் வாடிக்கையாளருடன் தொடர்பு கொள்ளவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}\n📱 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`;
- return `🔔 *விளம்பரம் நிறைவு பெற்றது* 🔔
+ return boldWhatsAppMessage(`🔔 *விளம்பரம் நிறைவு பெற்றது* 🔔
 ${greetingLine}கீழே உள்ள விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைந்துவிட்டது. விளம்பரம் நிறுத்தப்பட்டுள்ளது.
 
 விளம்பரப் பெயர்: *${a.name}*
@@ -355,7 +356,7 @@ ${greetingLine}கீழே உள்ள விளம்பரத்தின்
 
 ${recipientNote}
 
-பாலார் தொலைக்காட்சி`;
+பாலார் தொலைக்காட்சி`);
 }
 function sendAdCompletedWhatsApp(id,type){
  const a=ads.find(x=>x.id===id);if(!a)return;
