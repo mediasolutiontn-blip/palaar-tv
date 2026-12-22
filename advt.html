@@ -219,7 +219,8 @@ function visualSlotWhatsAppDetails(a){
  if(a.category!=="VISUAL AD")return "";
  const slots=Array.isArray(a.visualSlots)?a.visualSlots:[];
  if(!slots.length)return "\nதேர்வு செய்யப்பட்ட ஸ்லாட்கள்: ஒதுக்கப்படவில்லை";
- return "\n🎯 தேர்வு செய்யப்பட்ட ஸ்லாட்கள்: "+slots.join(", ")+"\n⏰ ஒளிபரப்பு நேரங்கள்:\n"+slots.map(s=>"• "+s+": "+(visualSlotTimings[s]||"நேரம் குறிப்பிடப்படவில்லை")).join("\n");
+ const underline=value=>Array.from(String(value)).map(ch=>ch===" "?" ":ch+"\u0332").join("");
+ return "\n🎯 தேர்வு செய்யப்பட்ட Slot விவரங்கள்:\n"+slots.map(s=>"━━━━━━━━━━━━━━━━\n"+underline(s)+"\n⏰ ஒளிபரப்பு நேரம்: "+(visualSlotTimings[s]||"நேரம் குறிப்பிடப்படவில்லை")).join("\n")+"\n━━━━━━━━━━━━━━━━";
 }
 function updateVisualSlotVisibility(){$("visualSlotPanel").style.display=$("category").value==="VISUAL AD"?"block":"none"}
 
