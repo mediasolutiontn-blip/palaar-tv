@@ -314,24 +314,38 @@ ${contactDetails}
 function reminderMessage(a,type="customer"){
  const stats=getStats(a);
  const days=stats.status==="EXPIRED"?0:stats.remaining;
- const contactDetails=type==="customer"?`
-📞 CONTACT / CALL NUMBER: ${getContacts().md||"Not available"}`:type==="md"?`
-Please contact the customer for advertisement renewal:
-📞 Customer Contact: ${a.customerPhone||"Not available"}`: `
-Please coordinate with both MD and Customer for advertisement renewal:
-📞 MD Contact: ${getContacts().md||"Not available"}
-📞 Customer Contact: ${a.customerPhone||"Not available"}`;
  const visualDetails=visualSlotWhatsAppDetails(a);
- const daysLine=`Advertisement ends in ${days} day${days===1?"":"s"}.`;
- const greetingLine=type==="md"?"":type==="admin"?"Dear Management,\n":`Dear ${a.customerName},\n`;
- return boldWhatsAppMessage(`🔔 ADVERTISEMENT REMINDER
-${greetingLine}Advertisement: ${a.name}
-Channel: ${a.channel||"PALAAR TV"}
-Advertisement Category: ${a.category}
-Start Date: ${dateFormat(a.startAt)}
-End Date: ${dateFormat(a.endAt)}${daysLine}${visualDetails}
+ const greetingLine=type==="customer"?`அன்புள்ள ${a.customerName} அவர்களுக்கு,\n`:type==="admin"?"அன்புள்ள நிர்வாகி அவர்களுக்கு,\n":"அன்புள்ள MD அவர்களுக்கு,\n";
+ const reminderStatus=stats.status==="EXPIRED"
+  ?"⚠️ இந்த விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைந்துவிட்டது."
+  :stats.status==="UPCOMING"
+   ?`⏳ இந்த விளம்பரம் ${dateFormat(a.startAt)} அன்று தொடங்க உள்ளது.\nவிளம்பர காலம் முடிவடைய இன்னும் ${days} நாட்கள் உள்ளன.`
+   :`⏳ உங்கள் விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைய இன்னும் ${days} நாட்கள் உள்ளன.`;
+ const contactDetails=type==="customer"
+  ?`விளம்பரத்தைத் தொடர்ந்து ஒளிபரப்ப அல்லது புதுப்பிக்க கீழே உள்ள எண்ணில் MD-ஐ தொடர்பு கொள்ளவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}`
+  :type==="md"
+   ?`விளம்பரப் புதுப்பிப்பு தொடர்பாக வாடிக்கையாளரைத் தொடர்பு கொள்ளவும்:\n📱 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`
+   :`விளம்பரப் புதுப்பிப்பு தொடர்பாக MD மற்றும் வாடிக்கையாளருடன் தொடர்பு கொண்டு நடவடிக்கை எடுக்கவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}\n📱 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`;
+ return boldWhatsAppMessage(`🔔 விளம்பர நினைவூட்டல் 🔔
+${greetingLine}பாலார் தொலைக்காட்சியில் ஒளிபரப்பாகும் தங்களின் விளம்பரம் தொடர்பான நினைவூட்டல் இது.
+
+━━━━━━━━━━━━━━━━
+📋 விளம்பர விவரங்கள்
+━━━━━━━━━━━━━━━━
+📌 விளம்பரப் பெயர்: ${a.name}
+📺 தொலைக்காட்சி: ${a.channel||"PALAAR TV"}
+🏷️ விளம்பர வகை: ${a.category}
+👤 விளம்பரம் வழங்கியவர்: ${a.customerName}
+📅 தொடங்கிய நாள்: ${dateFormat(a.startAt)}
+📅 முடிவு நாள்: ${dateFormat(a.endAt)}
+${reminderStatus}${visualDetails}
+
+━━━━━━━━━━━━━━━━
+📞 தொடர்பு விவரங்கள்
+━━━━━━━━━━━━━━━━
 ${contactDetails}
 
+தங்களின் ஆதரவிற்கு நன்றி.
 பாலார் தொலைக்காட்சி`);
 }
 function adCompletedMessage(a,type="customer"){
