@@ -335,25 +335,31 @@ ${contactDetails}
 பாலார் தொலைக்காட்சி`);
 }
 function adCompletedMessage(a,type="customer"){
- const categoryNames={"VISUAL AD":"VIDEO ADS","SCROLLING AD":"SCROLLING ADS","FLASH NEWS AD":"FLASH NEWS ADS","S-LOGO AD":"S-LOGO ADS","SPECIAL PROGRAM AD":"SPECIAL PROGRAM ADS"};
+ const categoryNames={"VISUAL AD":"வீடியோ விளம்பரம்","SCROLLING AD":"ஸ்க்ரோலிங் விளம்பரம்","FLASH NEWS AD":"ஃப்ளாஷ் நியூஸ் விளம்பரம்","S-LOGO AD":"S-லோகோ விளம்பரம்","SPECIAL PROGRAM AD":"சிறப்பு நிகழ்ச்சி விளம்பரம்"};
  const categoryName=categoryNames[a.category]||a.category;
  const visualDetails=visualSlotWhatsAppDetails(a);
  const greetingLine=type==="customer"?`அன்புள்ள ${a.customerName} அவர்களுக்கு,\n`:type==="admin"?"அன்புள்ள நிர்வாகி அவர்களுக்கு,\n":"அன்புள்ள MD அவர்களுக்கு,\n";
  const recipientNote=type==="customer"
-  ? `உங்கள் விளம்பரத்தை எங்களிடம் வழங்கியதற்கு நன்றி. மீண்டும் விளம்பரம் ஒளிபரப்ப அல்லது விவரங்களுக்கு MD-ஐ தொடர்பு கொள்ளவும்:\n📱 *MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}*`
+  ? `உங்கள் விளம்பரத்தை எங்களிடம் வழங்கியதற்கு நன்றி. மீண்டும் விளம்பரம் ஒளிபரப்ப அல்லது விவரங்களுக்கு MD-ஐ தொடர்பு கொள்ளவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}`
   : type==="md"
-   ? `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது புதிய விளம்பரம் தொடர்பாக வாடிக்கையாளரைத் தொடர்பு கொள்ளவும்:\n📱 *வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}*`
+   ? `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது புதிய விளம்பரம் தொடர்பாக வாடிக்கையாளரைத் தொடர்பு கொள்ளவும்:\n📱 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`
    : `விளம்பரத்தை மீண்டும் புதுப்பிப்பது அல்லது தொடர்ந்து நடவடிக்கை எடுப்பது தொடர்பாக MD மற்றும் வாடிக்கையாளருடன் தொடர்பு கொள்ளவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}\n📱 வாடிக்கையாளர் தொடர்பு எண்: ${a.customerPhone||"கிடைக்கவில்லை"}`;
- return boldWhatsAppMessage(`🔔 *விளம்பரம் நிறைவு பெற்றது* 🔔
+ return boldWhatsAppMessage(`🔔 விளம்பரம் நிறைவு பெற்றது 🔔
 ${greetingLine}கீழே உள்ள விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைந்துவிட்டது. விளம்பரம் நிறுத்தப்பட்டுள்ளது.
 
-விளம்பரப் பெயர்: *${a.name}*
-தொலைக்காட்சி: ${a.channel||"PALAAR TV"}
-விளம்பர வகை: ${categoryName}
-வாடிக்கையாளர் பெயர்: *${a.customerName}*
-*தொடங்கிய நாள்: ${dateFormat(a.startAt)}*
-*முடிவு நாள்: ${dateFormat(a.endAt)}*${visualDetails}
+━━━━━━━━━━━━━━━━
+📋 விளம்பர விவரங்கள்
+━━━━━━━━━━━━━━━━
+📌 விளம்பரப் பெயர்: ${a.name}
+📺 தொலைக்காட்சி: ${a.channel||"PALAAR TV"}
+🏷️ விளம்பர வகை: ${categoryName}
+👤 விளம்பரம் வழங்கியவர்: ${a.customerName}
+📅 தொடங்கிய நாள்: ${dateFormat(a.startAt)}
+📅 முடிவு நாள்: ${dateFormat(a.endAt)}${visualDetails}
 
+━━━━━━━━━━━━━━━━
+📞 தொடர்பு விவரங்கள்
+━━━━━━━━━━━━━━━━
 ${recipientNote}
 
 பாலார் தொலைக்காட்சி`);
