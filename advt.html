@@ -314,6 +314,7 @@ ${contactDetails}
 function reminderMessage(a,type="customer"){
  const stats=getStats(a);
  const days=stats.status==="EXPIRED"?0:stats.remaining;
+ const slotDetails=a.category==="VISUAL AD"&&Array.isArray(a.visualSlots)&&a.visualSlots.length?"\n🎯 தேர்வு செய்யப்பட்ட Slot: "+a.visualSlots.join(", "):"";
  const greetingLine=type==="customer"?`அன்புள்ள ${a.customerName} அவர்களுக்கு,\n`:type==="admin"?"அன்புள்ள நிர்வாகி அவர்களுக்கு,\n":"அன்புள்ள MD அவர்களுக்கு,\n";
  const reminderStatus=stats.status==="EXPIRED"
   ?"⚠️ இந்த விளம்பரத்தின் ஒளிபரப்பு காலம் முடிவடைந்துவிட்டது."
@@ -355,6 +356,7 @@ ${contactDetails}
 function adCompletedMessage(a,type="customer"){
  const categoryNames={"VISUAL AD":"வீடியோ விளம்பரம்","SCROLLING AD":"ஸ்க்ரோலிங் விளம்பரம்","FLASH NEWS AD":"ஃப்ளாஷ் நியூஸ் விளம்பரம்","S-LOGO AD":"S-லோகோ விளம்பரம்","SPECIAL PROGRAM AD":"சிறப்பு நிகழ்ச்சி விளம்பரம்"};
  const categoryName=categoryNames[a.category]||a.category;
+ const slotDetails=a.category==="VISUAL AD"&&Array.isArray(a.visualSlots)&&a.visualSlots.length?"\n🎯 தேர்வு செய்யப்பட்ட Slot: "+a.visualSlots.join(", "):"";
  const greetingLine=type==="customer"?`அன்புள்ள ${a.customerName} அவர்களுக்கு,\n`:type==="admin"?"அன்புள்ள நிர்வாகி அவர்களுக்கு,\n":"அன்புள்ள MD அவர்களுக்கு,\n";
  const recipientNote=type==="customer"
   ? `உங்கள் விளம்பரத்தை எங்களிடம் வழங்கியதற்கு நன்றி. மீண்டும் விளம்பரம் ஒளிபரப்ப அல்லது விவரங்களுக்கு MD-ஐ தொடர்பு கொள்ளவும்:\n📱 MD தொடர்பு எண்: ${getContacts().md||"கிடைக்கவில்லை"}`
