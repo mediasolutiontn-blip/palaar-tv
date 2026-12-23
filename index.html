@@ -435,7 +435,6 @@ header .logo img {
 @keyframes newsMove{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 </style>
 <div class="news-ticker" aria-label="தமிழ் செய்திகள்">
-<span class="news-label">இன்றைய செய்திகள்</span>
 <div class="news-window"><div class="news-track" id="palaar-news-track">செய்திகள் ஏற்றப்படுகின்றன...</div></div>
 </div>
 <main>
@@ -656,7 +655,7 @@ setInterval(loadWeather, 15 * 60 * 1000);
 (function(){
  const host=document.getElementById("palaar-news-track");
  if(!host) return;
- const feed="https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml";
+ const feed="https://tamil.oneindia.com/rss/feeds/oneindia-tamil-fb.xml";
  const proxy="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
  function safe(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
  async function refresh(){
