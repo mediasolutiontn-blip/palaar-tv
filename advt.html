@@ -30,6 +30,11 @@ header{
   display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
 }
 header h2{margin:0;color:var(--gold)}
+.header-brand{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.header-brand-logo{width:190px;max-width:42vw;height:auto;display:block}
+.channel-choice{display:flex;align-items:center;gap:9px;min-width:145px;justify-content:center}
+.channel-choice img{width:42px;height:34px;object-fit:contain;background:#fff;border-radius:5px;padding:2px}
+@media(max-width:520px){.header-brand-logo{width:155px}.channel-choice{min-width:125px}.channel-choice img{width:34px;height:29px}}
 header p{margin:7px 0 0;color:#b7c8e4}
 .header-links{display:flex;gap:9px;flex-wrap:wrap}
 .header-links a{display:inline-block;padding:10px 15px;border-radius:7px;color:#fff;text-decoration:none;font-weight:bold;font-size:13px}
@@ -139,7 +144,7 @@ textarea{min-height:75px}
 </head>
 <body>
 <header>
-<div><h2 id="adminHeading">PALAAR TV / NILA TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></div>
+<div class="header-brand"><img class="header-brand-logo" src="media-solution-logo.svg" alt="MEDIA SOLUTION"><div><h2 id="adminHeading">PALAAR TV – ADVERTISEMENT MANAGEMENT</h2><p>விளம்பர நிர்வாகம்</p></div></div>
 <nav class="header-links">
 <a href="advertisement-report.html">MONTHLY REPORT</a>
 <a class="ad-details-link" href="advt-preview.html">AD DETAILS</a>
@@ -150,7 +155,7 @@ textarea{min-height:75px}
 <main>
 <div id="dashboard">
 <div class="notice"><b>முக்கிய குறிப்பு:</b> விளம்பர விவரங்கள் Firebase Firestore-ல் சேமிக்கப்படும். PALAAR TV மற்றும் NILA TV விளம்பரங்கள் தனித்தனியாக நிர்வகிக்கப்படும்.</div>
-<div class="panel"><h3>Channel தேர்வு</h3><div class="tabs" id="channelTabs"><button type="button" class="active" onclick="selectChannel('PALAAR TV',this)">PALAAR TV</button><button type="button" onclick="selectChannel('NILA TV',this)">NILA TV</button></div></div>
+<div class="panel"><h3>Channel தேர்வு</h3><div class="tabs" id="channelTabs"><button type="button" class="active channel-choice" onclick="selectChannel('PALAAR TV',this)"><img src="palaartv-logo.png" alt="PALAAR TV"><span>PALAAR TV</span></button><button type="button" class="channel-choice" onclick="selectChannel('NILA TV',this)"><img src="nila-tv-logo.png" alt="NILA TV"><span>NILA TV</span></button></div></div>
 
 <section class="panel">
 <h3>நிரந்தர WhatsApp தொடர்பு எண்கள்</h3>
