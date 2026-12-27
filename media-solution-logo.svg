@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230">
+<defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#9aa7b5"/><stop offset="1" stop-color="#f5f7fa"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a0"/><stop offset=".48" stop-color="#d9a52c"/><stop offset="1" stop-color="#8d6415"/></linearGradient></defs>
+<rect width="620" height="230" rx="12" fill="#102b3a"/>
+<g transform="translate(220 12)" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linejoin="round">
+<path d="M12 60 L2 15 L43 43 L78 2 L113 43 L154 15 L144 60"/>
+<path d="M12 60 Q78 92 144 60"/>
+<path d="M30 55 L30 132 L78 160 L126 132 L126 55 L78 86 Z"/>
+<path d="M48 65 L48 119 L78 138 L108 119 L108 65"/>
+</g>
+<text x="310" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-3" fill="url(#gold)">MEDIA</text>
+<path d="M112 190 H508" stroke="#d9b84d" stroke-width="2"/>
+<text x="310" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="10" fill="#f4f6f8">SOLUTION</text>
+</svg>
